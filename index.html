@@ -123,7 +123,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 #dBal{font-size:50px;font-weight:700;letter-spacing:-.035em;line-height:1.15}
 .acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.acts button{background:var(--card);border-radius:16px;color:var(--link);display:grid;justify-items:center;gap:4px;padding:12px 4px;font-size:14px;font-weight:600}
 .steps{list-style:none;margin:0;padding:4px 16px}.steps li{display:flex;gap:14px;align-items:center;padding:14px 0}.steps li+li{border-top:.5px solid var(--line)}.steps svg{color:var(--link);flex:none}
-#toast{position:fixed;inset-inline:16px;bottom:calc(84px + var(--sb));margin:auto;width:fit-content;max-width:calc(100% - 32px);background:light-dark(#1c1c1e,#f5f5f7);color:light-dark(#fff,#1c1c1e);border-radius:25px;padding:3px 20px;display:flex;align-items:center;gap:16px;min-height:50px;z-index:9;box-shadow:0 8px 28px #0004;font-size:15px}dialog #toast{bottom:calc(24px + var(--sb))}#toast button{font-weight:600;color:light-dark(#7ebcff,#0066cc)}
+#toast{position:fixed;inset-inline:16px;bottom:calc(84px + var(--sb));margin:auto;width:fit-content;max-width:calc(100% - 32px);background:light-dark(#1c1c1e,#f5f5f7);color:light-dark(#fff,#1c1c1e);border-radius:25px;padding:3px 20px;display:flex;align-items:center;gap:16px;min-height:50px;z-index:9;box-shadow:0 8px 28px #0004;font-size:15px}dialog #toast{bottom:calc(24px + var(--sb))}#ask #toast{bottom:auto;top:calc(16px + var(--st))}#toast button{font-weight:600;color:light-dark(#7ebcff,#0066cc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -255,12 +255,20 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
     <label><span>חוזר כל שבוע</span><input id="pW" type="checkbox"></label>
     <label><span>הערה</span><input id="pN" maxlength="200" placeholder="לא חובה"></label></div>
   <div class="grp card"><label><span>הוספה ליומן בטלפון</span><input id="pA" type="checkbox"></label>
-    <label id="pKRow"><span>איזה יומן</span><select id="pK"><option value="apple">היומן של אייפון</option><option value="google">Google Calendar</option></select></label></div>
+    <label id="pKRow"><span>איזה יומן</span><select id="pK"><option value="apple">היומן של אייפון</option><option value="google">Google Calendar</option></select></label>
+    <label id="pRRow"><span>תזכורת לרישום אחרי השיעור</span><input id="pR" type="checkbox"></label></div>
   <p class="hint" id="pHint"></p>
   <p id="pWarn" class="red" role="status" style="text-align:center;font-size:15px"></p>
   <button class="pill" id="pSave">שמירה</button>
   <button type="button" class="pill alt" id="pSkip"></button><button type="button" class="pill alt red" id="pDel"></button>
 </form></dialog>
+
+<dialog id="ask" aria-labelledby="aTitle"><div class="in">
+  <div class="head"><button id="aLater">אחר כך</button><h3></h3></div>
+  <div class="who"><svg class="fl" style="width:110px;height:110px" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><h2 id="aTitle"></h2><p class="soft" id="aSub"></p></div>
+  <button class="pill" id="aPaid"></button><button class="pill alt" id="aOwe"></button>
+  <div class="grp card set" style="padding:0"><button id="aEdit"><svg width="24" height="24"><use href="#i-set"/></svg>שינוי שעות, מחיר או סכום</button><button id="aNo"><svg width="24" height="24"><use href="#i-cal"/></svg>השיעור לא התקיים</button></div>
+</div></dialog>
 
 <dialog id="nm" aria-labelledby="nTitle"><form id="nForm" class="in" novalidate>
   <div class="head"><button type="button" data-close id="nSkip"></button><h3></h3></div>
@@ -433,36 +441,55 @@ function agenda(){
 }
 const newPlan=()=>people.some(p=>!p.off)?openPlan():openStu();
 $('calNew').onclick=newPlan;
-for(const i of['next','agenda'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('newP'in d)newPlan();else if(d.p)openPlan(d.p,d.d);else if(d.r){const p=plan[d.r];start('l',p.s);fromPlan={id:d.r,d:d.d};$('eH').value=p.h;$('eD').value=d.d;dateTouched=true;preview()}};
+for(const i of['next','agenda'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('newP'in d)newPlan();else if(d.p)openPlan(d.p,d.d);else if(d.r)askAbout({id:d.r,p:plan[d.r],d:d.d})};
 $('pH').innerHTML=[.5,.75,1,1.25,1.5,1.75,2,2.5,3].map(h=>`<option value="${h}">${h<1?h*60+' דקות':h===1?'שעה':h===1.5?'שעה וחצי':h===2?'שעתיים':h===1.25?'שעה ורבע':h===1.75?'שעה ושלושת רבעי':num(h)+' שעות'}</option>`).join('');
 const calPref=()=>{try{return JSON.parse(localStorage.getItem(KEY+'.cal'))||{}}catch{return{}}};
 function planPick(){const ps=people.filter(p=>!p.off||p.id===pSel).sort(byName);$('pPick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===pSel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');$('pPick').style.justifyContent=ps.length*78<$('pl').clientWidth?'center':''}
 $('pPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;pSel=b.dataset.id;for(const c of $('pPick').children)c.setAttribute('aria-pressed',c===b)};
 function openPlan(id,d,sid){const p=id&&plan[id],c=calPref();pEdit=p?{id,d}:null;pSel=p?p.s:sid||people.filter(x=>!x.off).sort(byName)[0].id;
-  const n=new Date();n.setHours(n.getHours()+1,0);$('pTitle').textContent=p?'עריכת שיעור ביומן':'קביעת שיעור';$('pD').value=p?d:iso(n);$('pT').value=p?p.t:hm(n);$('pH').value=p?p.h:1;$('pW').checked=!!p?.w;$('pN').value=p?.n||'';$('pA').checked=!p&&!!c.on;$('pK').value=c.k||'apple';
+  const n=new Date();n.setHours(n.getHours()+1,0);$('pTitle').textContent=p?'עריכת שיעור ביומן':'קביעת שיעור';$('pD').value=p?d:iso(n);$('pT').value=p?p.t:hm(n);$('pH').value=p?p.h:1;$('pW').checked=!!p?.w;$('pN').value=p?.n||'';$('pA').checked=!p&&!!c.on;$('pR').checked=c.r!==false;$('pK').value=c.k||'apple';
   $('pSkip').hidden=!p?.w;$('pDel').hidden=!p;if(p){$('pSkip').textContent='ביטול רק ב-'+fd(d);$('pDel').textContent=p.w?'מחיקת השיעור הקבוע':'מחיקה'}planInfo();open('pl');planPick();$('pPick').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
-function planInfo(){$('pKRow').hidden=!$('pA').checked;$('pHint').textContent=$('pA').checked?'אחרי השמירה ייפתח היומן, ושם מאשרים את ההוספה.'+($('pW').checked?' השיעור יחזור שם כל שבוע.':''):pEdit?'שינוי או מחיקה כאן לא משנים אירוע שכבר נוסף ליומן בטלפון.':'';
+function planInfo(){$('pKRow').hidden=!$('pA').checked;$('pRRow').hidden=!$('pA').checked||$('pK').value!=='apple';$('pHint').textContent=$('pA').checked?(ios&&alone&&$('pK').value==='apple'?'אחרי השמירה ייפתח Safari. לוחצים שם על הוספה ליומן ומאשרים.':'אחרי השמירה ייפתח היומן, ושם מאשרים את ההוספה.')+($('pW').checked?' השיעור יחזור שם כל שבוע.':''):pEdit?'שינוי או מחיקה כאן לא משנים אירוע שכבר נוסף ליומן בטלפון.':'';
   const d=$('pD').value,t=$('pT').value;let w='';if(d&&t){const a=at(d,t),b=new Date(+a+$('pH').value*36e5);for(const[id,p]of Object.entries(plan)){if(id===pEdit?.id||!get(p.s))continue;const o=dates(id,p,d,d)[0];if(o&&o.on<b&&o.end>a){w=`בשעה הזאת כבר קבוע שיעור עם ${get(p.s).name}`;break}}}$('pWarn').textContent=w}
 $('pForm').addEventListener('input',planInfo);
 $('pForm').onsubmit=ev=>{ev.preventDefault();if(!$('pl').open)return;const d=$('pD').value,t=$('pT').value;if(!d||!t)return toast('צריך לבחור תאריך ושעה');
   const id=pEdit?.id||uid(),old=pEdit&&plan[id],same=old&&d===pEdit.d,o={s:pSel,d:same?old.d:d,t,h:+$('pH').value,w:$('pW').checked,n:$('pN').value.trim(),x:old?.x||{}},add=$('pA').checked,k=$('pK').value;
   if(old&&!o.w&&same)o.d=d;if(!same&&o.x[d]){o.x={...o.x};delete o.x[d]}
   if(!attempt(()=>changePlan(a=>{a[id]=o})))return;
-  if(!old||add)try{localStorage.setItem(KEY+'.cal',JSON.stringify({on:add,k}))}catch{}
-  $('pl').close();toast(old?'השינוי נשמר':'השיעור נקבע',()=>changePlan(a=>{if(old)a[id]=old;else delete a[id]}));if(add)toCalendar(id,{...o,d},k)};
+  if(!old||add)try{localStorage.setItem(KEY+'.cal',JSON.stringify({on:add,k,r:$('pR').checked}))}catch{}
+  $('pl').close();toast(old?'השינוי נשמר':'השיעור נקבע',()=>changePlan(a=>{if(old)a[id]=old;else delete a[id]}));if(add)toCalendar(id,{...o,d},k,$('pR').checked)};
 $('pSkip').onclick=()=>{const{id,d}=pEdit;if(attempt(()=>mark(id,d,'off'))){$('pl').close();toast('השיעור ב-'+fd(d)+' בוטל',()=>mark(id,d,null))}};
 $('pDel').onclick=()=>{const{id}=pEdit,old=plan[id];if(attempt(()=>changePlan(a=>{delete a[id]}))){$('pl').close();toast('השיעור נמחק מהיומן',()=>changePlan(a=>{a[id]=old}))}};
 // Times are written without a zone, so a weekly lesson keeps its hour when the clock changes.
 const stamp=x=>iso(x).replace(/-/g,'')+'T'+hm(x).replace(':','')+'00';
-function ics(id,p){const e=v=>String(v).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),enc=new TextEncoder(),fold=l=>{let r='',n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>73){r+='\r\n ';n=1}r+=c;n+=b}return r},name=get(p.s).name;
-  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shiurim//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+id+'-'+stamp(at(p.d,p.t))+'@shiurim','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+stamp(at(p.d,p.t)),'DTEND:'+stamp(endOf(p,p.d)),...(p.w?['RRULE:FREQ=WEEKLY']:[]),'SUMMARY:'+e('שיעור עם '+name),...(p.n?['DESCRIPTION:'+e(p.n)]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e('שיעור עם '+name),'TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n')}
-function toCalendar(id,p,k){const link=(href,x={})=>{const a=Object.assign(document.createElement('a'),{href,...x});document.body.append(a);a.click();a.remove()};
+function ics(id,p,rem){const e=v=>String(v).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),enc=new TextEncoder(),fold=l=>{let r='',n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>73){r+='\r\n ';n=1}r+=c;n+=b}return r},name=get(p.s).name;
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shiurim//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+id+'-'+stamp(at(p.d,p.t))+'@shiurim','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+stamp(at(p.d,p.t)),'DTEND:'+stamp(endOf(p,p.d)),...(p.w?['RRULE:FREQ=WEEKLY']:[]),'SUMMARY:'+e('שיעור עם '+name),...(p.n?['DESCRIPTION:'+e(p.n)]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e('שיעור עם '+name),'TRIGGER:-PT30M','END:VALARM','END:VEVENT',...(rem?['BEGIN:VEVENT','UID:'+id+'-'+stamp(at(p.d,p.t))+'-r@shiurim','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+stamp(endOf(p,p.d)),'DTEND:'+stamp(new Date(+endOf(p,p.d)+9e5)),...(p.w?['RRULE:FREQ=WEEKLY']:[]),'SUMMARY:'+e('לרשום תשלום או חוב: '+name),'DESCRIPTION:'+e('השיעור נגמר. פותחים את אפליקציית השיעורים ורושמים.'),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e('לרשום תשלום או חוב: '+name),'TRIGGER:-PT0M','END:VALARM','END:VEVENT']:[]),'END:VCALENDAR',''].map(fold).join('\r\n')}
+function toCalendar(id,p,k,rem){const link=(href,x={})=>{const a=Object.assign(document.createElement('a'),{href,...x});document.body.append(a);a.click();a.remove()};
   if(k==='google')return link('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'שיעור עם '+get(p.s).name,dates:stamp(at(p.d,p.t))+'/'+stamp(endOf(p,p.d)),ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,...(p.n?{details:p.n}:{}),...(p.w?{recur:'RRULE:FREQ=WEEKLY'}:{})}),{target:'_blank',rel:'noopener'});
-  const t=ics(id,p);if(ios&&!alone)return link('data:text/calendar;charset=utf-8,'+encodeURIComponent(t));
-  const f=new File([t],'lesson.ics',{type:'text/calendar'});
-  if((ios||matchMedia('(pointer:coarse)').matches)&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')toast('היומן לא נפתח. השיעור נשמר כאן, ואפשר לנסות עם Google Calendar.')});
-  if(ios)return toast('היומן לא נפתח. השיעור נשמר כאן, ואפשר לנסות עם Google Calendar.');
+  const t=ics(id,p,rem),f=new File([t],'lesson.ics',{type:'text/calendar'});
+  // On iPhone only Safari hands an event to Calendar. The installed app passes the lesson to cal.html there; Safari itself opens it directly.
+  if(ios&&alone){const b=btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    location.href='x-safari-'+new URL('cal.html',location.href.split('#')[0]).href+'#'+b;
+    setTimeout(()=>{if(!document.hidden&&document.hasFocus())toast('Safari לא נפתח. השיעור נשמר כאן, ואפשר לנסות עם Google Calendar.')},2500);return}
+  if(ios){location.href=URL.createObjectURL(f);return}
   const u=URL.createObjectURL(f);link(u,{download:'lesson.ics'});setTimeout(()=>URL.revokeObjectURL(u),9000)}
+
+// after a lesson ends: was it paid, or does it go on the tab?
+let asking=null,lateKey='';const later=new Set(),akey=o=>o.id+o.d;
+function askAbout(o){asking=o;const p=get(o.p.s),a=r2(o.p.h*p.rate),y=plus(today(),-1);
+  $('aTitle').textContent=`היה לך שיעור עם ${p.name} `+(o.d===today()?'היום':o.d===y?'אתמול':'ב'+dayName(o.d));$('aSub').textContent=`${o.p.t} עד ${hm(endOf(o.p,o.d))}, ${hrs(o.p.h)}, ${nis(a)}`;
+  $('aPaid').textContent='שולם '+nis(a);$('aOwe').textContent='עוד לא שולם, להוסיף לחוב';open('ask');if(!$('toast').hidden)host().append($('toast'))}
+function askNext(){if(host().matches('dialog'))return;const o=occ().late.find(o=>!later.has(akey(o)));if(o)askAbout(o)}
+function answer(paid){const o=asking,{id,p,d}=o,st=get(p.s),a=r2(p.h*st.rate),t=Date.now(),l=uid(),set={[l]:{k:'l',d,h:p.h,r:st.rate,a,n:p.n||'',t}},pid=uid();if(paid&&a>0)set[pid]={k:'p',d,a,m:'שולם במקום',n:'',t:t+1};
+  if(!attempt(()=>{setEntries(p.s,set);mark(id,d,'done')}))return;$('ask').close();
+  toast(paid?`השיעור והתשלום של ${st.name} נרשמו`:`${nis(a)} נוספו לחוב של ${st.name}`,()=>{setEntries(p.s,Object.fromEntries(Object.keys(set).map(k=>[k,null])));later.add(akey(o));mark(id,d,null)});
+  if(paid&&calc(get(p.s)).bal===0)petals();setTimeout(askNext,1200)}
+$('aPaid').onclick=()=>answer(true);$('aOwe').onclick=()=>answer(false);
+$('aNo').onclick=()=>{const o=asking;if(attempt(()=>mark(o.id,o.d,'off'))){$('ask').close();toast('סומן שהשיעור לא התקיים',()=>{later.add(akey(o));mark(o.id,o.d,null)});setTimeout(askNext,1200)}};
+$('aEdit').onclick=()=>{const{id,p,d}=asking;later.add(akey(asking));$('ask').close();start('l',p.s);fromPlan={id,d};$('eH').value=p.h;$('eN').value=p.n||'';$('eD').value=d;dateTouched=true;preview()};
+$('aLater').onclick=()=>$('ask').close('later');
+$('ask').addEventListener('close',()=>{if(asking&&!plan[asking.id]?.x?.[asking.d])for(const o of occ().late)later.add(akey(o))});
+const tick=()=>{if(document.hidden)return;const k=occ().late.map(akey).join();if(k!==lateKey){lateKey=k;agenda()}askNext()};setInterval(tick,20000);
 
 // student sheet
 function openStu(id){stuId=id||null;armed=false;const p=id&&get(id);$('sTitle').textContent=p?'עריכת פרטים':'תלמיד חדש';$('sN').value=p?.name||'';$('sR').value=p?.rate??'';$('sO').value=p?.opening||'';$('sT').value=p?.note||'';$('sOff').checked=!!p?.off;$('sOffRow').hidden=$('sDel').hidden=!p;$('sDel').textContent='מחיקת התלמיד';$('sErr').textContent='';open('stu');if(!p)$('sN').focus()}
@@ -513,8 +540,8 @@ const alone=navigator.standalone||matchMedia('(display-mode:standalone)').matche
 $('how').onclick=()=>open('inst');$('how').parentElement.hidden=!!alone;
 try{navigator.storage?.persist?.().catch(()=>{})}catch{}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){if($('ent').open&&!dateTouched)$('eD').value=today();else if(!host().matches('dialog'))refresh()}});
-greet();go('sum');refresh();if(ios&&!alone&&!people.length)open('inst');else if(myName()===null)askName();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if($('ent').open&&!dateTouched)$('eD').value=today();else if(!host().matches('dialog')){refresh();tick()}}});
+greet();go('sum');refresh();if(ios&&!alone&&!people.length)open('inst');else if(myName()===null)askName();else tick();
 }
 </script>
 </body>

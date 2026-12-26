@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הוספה ליומן</title>
+<meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no,date=no"><meta name="theme-color" content="#fdf2f6"><link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#fdf2f6;color:#3a1526;font:17px/1.4 -apple-system,system-ui,Arial,sans-serif;padding:24px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+main{width:100%;max-width:440px;background:#fff;border-radius:24px;padding:28px 20px 20px;display:grid;gap:12px;justify-items:center;text-align:center}
+img{width:96px;height:96px;border-radius:22px}h1{font-size:26px;line-height:1.2;margin:6px 0 0;overflow-wrap:anywhere}p{margin:0;color:#7d5a69}
+button{font:inherit;font-weight:600;width:100%;min-height:52px;border:0;border-radius:14px;background:#c93a79;color:#fff;margin-top:10px;cursor:pointer}button:active{opacity:.6}small{font-size:15px;color:#7d5a69}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main><img src="icon-192.png" alt=""><h1 id="t">הוספה ליומן</h1><p id="w"></p><button id="go">הוספה ליומן של אייפון</button><small id="h">מאשרים בחלון שנפתח, ואז חוזרים לאפליקציה.</small></main>
+<script>
+{
+// The lesson arrives after the # in the address, which the browser never sends to the server.
+const $=i=>document.getElementById(i);let ics='';
+try{ics=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(location.hash.slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)))}catch{}
+if(!/^BEGIN:VCALENDAR\r\n/.test(ics)){$('w').textContent='לא נמצא שיעור בקישור. חוזרים לאפליקציה, פותחים את השיעור ומנסים שוב.';$('go').hidden=$('h').hidden=true}
+else{
+  const flat=ics.replace(/\r\n /g,''),f=k=>(flat.match(new RegExp('^'+k+':(.*)$','m'))||[])[1]?.trim()||'',s=f('DTSTART'),e=f('DTEND'),c=x=>x.slice(9,11)+':'+x.slice(11,13);
+  $('t').textContent=f('SUMMARY').replace(/\\(.)/g,'$1');
+  $('w').textContent=new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8)).toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'})+', '+c(s)+' עד '+c(e)+(f('RRULE')?', כל שבוע':'');
+  $('go').onclick=()=>{location.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));$('h').textContent='נוסף? אפשר לסגור את הלשונית ולחזור לאפליקציה.'};
+}
+}
+</script>
+</body>
+</html>
