@@ -1,0 +1,31 @@
+name: Shiurim
+options: {bundleIdPrefix: io.github.gal121212, deploymentTarget: {iOS: "16.0"}}
+targets:
+  Shiurim:
+    type: application
+    platform: iOS
+    sources:
+      - App
+      - {path: Web, type: folder}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.gal121212.shiurim
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: שיעורים
+        CFBundleDevelopmentRegion: he
+        CFBundleLocalizations: [he]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest: {UIApplicationSupportsMultipleScenes: false}
+        NSCalendarsUsageDescription: כדי להוסיף ליומן שיעורים שקבעת באפליקציה.
+        NSCalendarsWriteOnlyAccessUsageDescription: כדי להוסיף ליומן שיעורים שקבעת באפליקציה.
