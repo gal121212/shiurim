@@ -369,15 +369,18 @@ function render(){
 }
 // weeks run Sunday to Saturday and are named by their Sunday; wk is null while following the current week
 const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)},sun=s=>plus(s,-day(s).getDay()),dm=s=>+s.slice(8)+'.'+ +s.slice(5,7);
-let weeks=[],placed='';
+// Five years of weeks are always there to swipe through, further if there are older lessons.
+let weeks=[],placed='',drawn='';
 function month(){
-  const cur=sun(today()),w=wk||cur,sum={};let h=0,l=0,p=0,first=plus(cur,-35);
+  const cur=sun(today()),w=wk||cur,sum={};let h=0,l=0,p=0,first=plus(cur,-7*260);
   for(const s of people)for(const e of items(s)){const k=sun(String(e.d));if(k<first)first=k;if(e.k==='l')sum[k]=(sum[k]||0)+(+e.a||0);if(k===w){if(e.k==='l'){h+=+e.h||0;l+=+e.a||0}else p+=+e.a||0}}
-  if(first<plus(cur,-1092))first=plus(cur,-1092);weeks=[];for(let k=first;k<=cur;k=plus(k,7))weeks.push(k);
+  weeks=[];for(let k=first;k<=cur;k=plus(k,7))weeks.push(k);
   const top=Math.max(1,...weeks.map(k=>sum[k]||0)),f=document.activeElement?.id,range=k=>dm(k)+' עד '+dm(plus(k,6));
-  $('mName').textContent=(w===cur?'השבוע, ':w===plus(cur,-7)?'שבוע שעבר, ':'')+range(w);$('mH').textContent=num(h);$('mL').textContent=nis(l);$('mP').textContent=nis(p);$('mNext').disabled=w>=cur;$('mPrev').disabled=w<=weeks[0];
-  $('bars').innerHTML=weeks.map(k=>`<button id="m-${k}" data-m="${k}" aria-pressed="${k===w}" aria-label="${range(k)}, ${nis(sum[k]||0)}"><i style="--h:${Math.round((sum[k]||0)/top*100)}%"></i>${dm(k)}</button>`).join('');
-  if(f?.startsWith('m-'))$(f)?.focus({preventScroll:true});
+  $('mName').textContent=(w===cur?'השבוע, ':w===plus(cur,-7)?'שבוע שעבר, ':'')+range(w)+(w.slice(0,4)===cur.slice(0,4)||w>=plus(cur,-7)?'':'.'+w.slice(0,4));$('mH').textContent=num(h);$('mL').textContent=nis(l);$('mP').textContent=nis(p);$('mNext').disabled=w>=cur;$('mPrev').disabled=w<=weeks[0];
+  // Redraw only when the amounts change: replacing bars under a finger would stop the swipe.
+  const key=first+cur+JSON.stringify(sum);
+  if(key!==drawn){drawn=key;$('bars').innerHTML=weeks.map(k=>`<button id="m-${k}" data-m="${k}" aria-pressed="false" aria-label="${range(k)}.${k.slice(0,4)}, ${nis(sum[k]||0)}"><i style="--h:${Math.round((sum[k]||0)/top*100)}%"></i>${dm(k)}</button>`).join('');if(f?.startsWith('m-'))$(f)?.focus({preventScroll:true})}
+  $('bars').querySelector('[aria-pressed=true]')?.setAttribute('aria-pressed','false');$('m-'+w)?.setAttribute('aria-pressed','true');
   if($('bars').clientWidth&&placed!==first+cur){placed=first+cur;show()}
 }
 // Brings the chosen week into the visible part of the chart without moving the page.
@@ -385,6 +388,9 @@ function show(smooth){const b=$('bars'),x=$('m-'+(wk||sun(today())));if(!x||!b.c
 const toWeek=k=>{if(!weeks.includes(k))return;wk=k===sun(today())?null:k;month();show(true)};
 $('bars').onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(k)toWeek(k)};
 $('mPrev').onclick=()=>toWeek(plus(wk||sun(today()),-7));$('mNext').onclick=()=>toWeek(plus(wk||sun(today()),7));
+// A sideways swipe on the rest of the card moves one week, the same way the chart moves under the finger.
+let mX=null,mY=0;$('month').addEventListener('touchstart',e=>{mX=e.touches.length===1&&!e.target.closest('#bars')?e.touches[0].clientX:null;mY=e.touches[0].clientY},{passive:true});
+$('month').addEventListener('touchend',e=>{if(mX===null)return;const t=e.changedTouches[0],dx=t.clientX-mX,dy=t.clientY-mY;mX=null;if(Math.abs(dx)>40&&Math.abs(dx)>2*Math.abs(dy))toWeek(plus(wk||sun(today()),dx<0?-7:7))},{passive:true});
 // After a swipe that hides the chosen week, choose the newest week in view.
 let bT;$('bars').addEventListener('scroll',()=>{clearTimeout(bT);bT=setTimeout(()=>{const b=$('bars'),r=b.getBoundingClientRect(),inside=x=>{const q=x.getBoundingClientRect();return q.left>r.left-q.width/2&&q.right<r.right+q.width/2};if(!r.width)return;const c=$('m-'+(wk||sun(today())));if(c&&inside(c))return;const v=[...b.children].filter(inside).pop();if(v){const k=v.dataset.m;wk=k===sun(today())?null:k;month()}},140)},{passive:true});
 function list(rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)}))){
