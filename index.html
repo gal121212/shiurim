@@ -166,8 +166,6 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
   <div class="card blank" id="welcome"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><span class="ic nofl"><svg width="30" height="30"><use href="#i-book"/></svg></span><h2>מתחילים בתלמיד אחד</h2><p class="soft">מוסיפים שם ומחיר לשעה, רושמים שיעורים ותשלומים, והחוב מתעדכן לבד.</p><button class="pill" data-new>הוספת תלמיד</button></div>
   <div class="card" id="month"><div class="top"><button id="mPrev" aria-label="שבוע קודם"><svg width="20" height="20"><use href="#i-r"/></svg></button><strong id="mName"></strong><button id="mNext" aria-label="שבוע הבא"><svg width="20" height="20"><use href="#i-l"/></svg></button></div>
     <dl><div><dt>שעות</dt><dd id="mH"></dd></div><div><dt>שווי שיעורים</dt><dd id="mL"></dd></div><div><dt>שולם לי</dt><dd id="mP"></dd></div></dl><div id="bars" role="group" aria-label="שווי השיעורים לפי שבוע"></div></div>
-  <div class="sec" id="oweH"><h2>לגבייה</h2><button class="link" id="allP">כל התלמידים</button></div>
-  <ul class="rows card" id="owe"></ul>
   <div class="sec" id="nextH"><h2>השיעורים הקרובים</h2><button class="link" id="allC">כל היומן</button></div>
   <ul class="rows card" id="next"></ul>
 </section>
@@ -352,7 +350,7 @@ const pos={};let tab='sum';
 function go(t){pos[tab]=scrollY;tab=t;for(const v of all('.view'))v.hidden=v.id!=='v-'+t;for(const b of all('#tabs [data-t]'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('nav').textContent=document.querySelector('#v-'+t+' h1').textContent;scrollTo(0,pos[t]||0);bar();if(t==='sum')show()}
 const bar=()=>$('nav').classList.toggle('on',scrollY>46);addEventListener('scroll',bar,{passive:true});
 $('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){if(t===tab)scrollTo({top:0,behavior:'smooth'});else go(t)}};
-$('allP').onclick=()=>go('ppl');$('allC').onclick=()=>go('cal');$('gear').onclick=()=>go('set');$('setBack').onclick=()=>go('sum');
+$('allC').onclick=()=>go('cal');$('gear').onclick=()=>go('set');$('setBack').onclick=()=>go('sum');
 $('plus').onclick=()=>people.some(live)?start('l'):openStu();
 for(const b of all('[data-new]'))b.onclick=()=>openStu();
 
@@ -360,11 +358,10 @@ const row=(p,c,extra='')=>`<li><button class="go" data-id="${esc(p.id)}"><span c
 const erow=(e,name)=>`<li><button class="go" data-e="${esc(e.id)}" data-s="${esc(e.sid)}"><span class="ic${e.k==='p'?' p':tint(get(e.sid))}">${icon(e.k==='l'?'book':'pay')}</span><span><b>${name?esc(name):e.k==='l'?'שיעור':'תשלום'}</b><small>${name?(e.k==='l'?'שיעור, ':'תשלום, '):esc(fd(e.d))+', '}${e.k==='l'?hrs(e.h):esc(e.m||'')}${e.n?', '+esc(e.n):''}</small></span><span class="end ${e.k==='p'?'green':''}"><bdi>${e.k==='p'?'\u200e-':''}${nis(e.a)}</bdi></span></button></li>`;
 function render(){
   const rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)})),ow=rs.filter(r=>r.c.bal>0).sort((a,b)=>b.c.bal-a.c.bal),none=!people.length;
-  $('welcome').hidden=!none;for(const i of['hero','month','oweH','owe','nextH','next','tools'])$(i).hidden=none;
+  $('welcome').hidden=!none;for(const i of['hero','month','nextH','next','tools'])$(i).hidden=none;
   const now=today().slice(0,7),got=people.flatMap(items).filter(e=>e.k==='p'&&String(e.d).startsWith(now)),debt=ow.reduce((s,r)=>s+r.c.bal,0);
   $('total').textContent=nis(got.reduce((s,e)=>s+(+e.a||0),0));$('who').textContent=(got.length===1?'תשלום אחד':got.length?got.length+' תשלומים':'עוד אין תשלומים')+' ב'+day(now+'-01').toLocaleDateString('he-IL',{month:'long'});
   $('fOwe').textContent=debt>0?'עוד לא שולם '+nis(debt):'אין חובות פתוחים';$('fWho').textContent=!ow.length?'':ow.length===1?'תלמיד אחד':ow.length+' תלמידים';
-  $('owe').innerHTML=ow.slice(0,4).map(r=>row(r.p,r.c,`<button class="pay" data-pay="${esc(r.p.id)}" aria-label="רישום תשלום של ${esc(r.p.name)}">שולם</button>`)).join('')||'<li class="no">אין חובות פתוחים</li>';
   month();list(rs);feed();agenda();const gs=people.filter(p=>p.gone).sort(byName);$('gone').hidden=$('goneH').hidden=!gs.length;$('gone').innerHTML=gs.map(p=>row(p,calc(p))).join('');backupInfo();if(openId)detail();
 }
 // weeks run Sunday to Saturday and are named by their Sunday; wk is null while following the current week
@@ -395,7 +392,7 @@ $('month').addEventListener('touchend',e=>{if(mX===null)return;const t=e.changed
 let bT;$('bars').addEventListener('scroll',()=>{clearTimeout(bT);bT=setTimeout(()=>{const b=$('bars'),r=b.getBoundingClientRect(),inside=x=>{const q=x.getBoundingClientRect();return q.left>r.left-q.width/2&&q.right<r.right+q.width/2};if(!r.width)return;const c=$('m-'+(wk||sun(today())));if(c&&inside(c))return;const v=[...b.children].filter(inside).pop();if(v){const k=v.dataset.m;wk=k===sun(today())?null:k;month()}},140)},{passive:true});
 function list(rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)}))){
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
-  $('list').innerHTML=rs.filter(r=>String(r.p.name).toLowerCase().includes(q)).sort((a,b)=>(!!a.p.off-!!b.p.off)||(s==='b'?b.c.bal-a.c.bal:s==='d'?b.c.last.localeCompare(a.c.last):0)||byName(a.p,b.p)).map(r=>row(r.p,r.c)).join('')||`<li class="no">${people.some(p=>!p.gone)?'לא נמצא תלמיד בשם הזה':'עוד אין תלמידים. לוחצים על הפלוס למעלה כדי להוסיף.'}</li>`;
+  $('list').innerHTML=rs.filter(r=>String(r.p.name).toLowerCase().includes(q)).sort((a,b)=>(!!a.p.off-!!b.p.off)||(s==='b'?b.c.bal-a.c.bal:s==='d'?b.c.last.localeCompare(a.c.last):0)||byName(a.p,b.p)).map(r=>row(r.p,r.c,r.c.bal>0?`<button class="pay" data-pay="${esc(r.p.id)}" aria-label="רישום תשלום של ${esc(r.p.name)}">שולם</button>`:'')).join('')||`<li class="no">${people.some(p=>!p.gone)?'לא נמצא תלמיד בשם הזה':'עוד אין תלמידים. לוחצים על הפלוס למעלה כדי להוסיף.'}</li>`;
 }
 $('q').oninput=$('sort').onchange=()=>list();
 function feed(){
@@ -406,7 +403,7 @@ function feed(){
 }
 $('more').onclick=()=>{shown+=60;feed()};
 $('aSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;shown=60;for(const c of $('aSeg').children)c.setAttribute('aria-pressed',c===b);feed()};
-for(const i of['owe','list','feed','hist','gone'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pay){start('p',d.pay);$('eA').value=calc(get(d.pay)).bal;preview()}else if(d.e)editEntry(d.s,d.e);else{openId=d.id;detail();open('detail')}};
+for(const i of['list','feed','hist','gone'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pay){start('p',d.pay);$('eA').value=calc(get(d.pay)).bal;preview()}else if(d.e)editEntry(d.s,d.e);else{openId=d.id;detail();open('detail')}};
 
 // student page
 function detail(){
