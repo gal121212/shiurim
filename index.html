@@ -46,8 +46,7 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
 #hero{position:relative;overflow:hidden;color:var(--ht);background:linear-gradient(150deg,var(--hero1),var(--hero2));border-radius:24px;padding:22px;display:grid;gap:4px;box-shadow:0 12px 28px -16px light-dark(#0008,#000)}#hero>:not(.fl){position:relative}#hero .fl{position:absolute;left:-34px;top:-30px;width:210px;height:210px}
 #hero .lab{color:var(--hs);font-size:15px}
 #total{display:block;text-align:right;font-size:clamp(50px,15.5vw,68px);font-weight:700;letter-spacing:-.035em;line-height:1.1}
-#track{height:6px;border-radius:3px;background:color-mix(in srgb,var(--ht) 18%,transparent);overflow:hidden;margin-top:18px}#track i{display:block;height:100%;border-radius:3px;background:var(--ht);transition:width .5s}
-#hero .foot{display:flex;justify-content:space-between;gap:12px;color:var(--hs);font-size:14px;margin-top:6px}
+#hero .foot{display:flex;justify-content:space-between;gap:12px;color:var(--hs);font-size:15px;margin-top:16px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ht) 16%,transparent)}
 #month{padding:4px 18px 18px}
 #month .top{display:flex;align-items:center;justify-content:space-between;margin-inline:-10px}#month .top button{width:44px;display:grid;place-items:center;color:var(--link)}#month strong{font-weight:600}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 16px}dt{font-size:13px;color:var(--soft)}dd{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
@@ -76,6 +75,9 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4p
 .seg button{border-radius:9px;min-height:38px;font-size:15px}.seg [aria-pressed=true]{background:var(--thumb);font-weight:600;box-shadow:0 1px 4px #0002}
 .blank{padding:40px 24px;display:grid;gap:10px;justify-items:center;text-align:center}.blank .ic{width:60px;height:60px;border-radius:18px;margin-bottom:6px}.blank .pill{width:auto;padding-inline:28px;margin-top:8px}
 
+.tm{width:52px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;color:var(--link)}.rows .go.t{grid-template-columns:52px minmax(0,1fr)}.rows .go.t+.pay{margin-inline-start:0}
+.back{color:var(--link);display:flex;align-items:center;gap:2px;margin-inline-start:-6px;font-size:17px}
+
 /* settings */
 .set button{display:flex;align-items:center;gap:14px;width:100%;padding:6px 16px;min-height:54px;text-align:start}.set button+button{border-top:.5px solid var(--line)}
 .set svg{color:var(--link)}.set small{margin-inline-start:auto;color:var(--soft);font-size:15px}
@@ -94,7 +96,7 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4p
 #tabs{position:fixed;inset:auto 0 0;z-index:5;padding:6px max(8px,calc(50vw - 300px)) calc(4px + var(--sb));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-top:.5px solid var(--line)}
 #tabs button{display:grid;justify-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--soft);min-height:50px;align-content:center;position:relative}
 #tabs [aria-current=page]{color:var(--link)}#tabs #plus{justify-self:center;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;place-content:center}
-#tabs .dot::after{content:"";position:absolute;top:3px;inset-inline-start:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:var(--red)}
+.dot{position:relative}.dot::after{content:"";position:absolute;top:2px;inset-inline-end:2px;width:9px;height:9px;border-radius:50%;background:var(--red)}
 
 /* sheets */
 dialog{border:0;padding:0;margin:auto auto 0;color:var(--ink);background:var(--bg);width:100%;max-width:620px;max-height:calc(100dvh - var(--st) - 12px);border-radius:26px 26px 0 0;overflow:auto;overscroll-behavior:contain;translate:0 100%;transition:translate .38s cubic-bezier(.22,.9,.28,1),overlay .38s allow-discrete,display .38s allow-discrete}
@@ -106,20 +108,20 @@ dialog::backdrop{background:#0000;transition:background .38s,overlay .38s allow-
 .head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:light-dark(#c5c5ca,#545458)}
 #detail .head{padding-top:calc(4px + var(--st));touch-action:auto}#detail .head::before{display:none}
 .head h3{font-size:17px;font-weight:600;text-align:center;overflow-wrap:anywhere}.head button{color:var(--link);text-align:start;padding:0 6px;display:flex;align-items:center;gap:2px}.head .ok{justify-content:end;font-weight:600;grid-column:3}
-#pick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 12px}#pick::-webkit-scrollbar{display:none}
-#pick button{flex:none;width:74px;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--soft)}#pick .av{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px transparent}
-#pick span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pick [aria-pressed=true]{color:var(--ink);font-weight:600}#pick [aria-pressed=true] .av{background:var(--blue);color:#fff}
+.pick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 12px}.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;width:74px;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--soft)}.pick .av{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px transparent}
+.pick span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick [aria-pressed=true]{color:var(--ink);font-weight:600}.pick [aria-pressed=true] .av{background:var(--blue);color:#fff}
 .big{display:flex;align-items:center;justify-content:center;gap:18px}.big input{width:160px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.035em;line-height:1.1;appearance:textfield;-moz-appearance:textfield}.big input::-webkit-inner-spin-button{display:none}.big input:focus{outline:0;color:var(--link)}
 .big button{width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--link);display:grid;place-items:center;flex:none}
 #boxL,#boxP{display:grid;gap:12px;text-align:center}#boxL p,#boxP p{margin-top:-10px;color:var(--soft);font-size:15px}
 .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.chips button,#full{background:var(--card);border-radius:12px;font-size:15px}.chips [aria-pressed=true]{background:var(--blue);color:#fff;font-weight:600}#full{color:var(--link);font-weight:600}
 .grp{padding-inline-start:16px}.grp label{display:flex;align-items:center;gap:12px;padding-inline-end:16px;min-height:52px}.grp label+label{border-top:.5px solid var(--line)}.grp label>span{flex:none}
-.grp input:not([type=checkbox]),.grp select{flex:1;width:0;text-align:left;color:var(--soft);direction:rtl}.grp input[type=number]{direction:ltr;appearance:textfield;-moz-appearance:textfield}.grp select{text-align-last:left}.grp input[type=date]{direction:ltr;flex:0 1 160px;margin-inline-start:auto;appearance:none;-webkit-appearance:none}.grp :is(input,select):focus{color:var(--ink);outline:0}
+.grp input:not([type=checkbox]),.grp select{flex:1;width:0;text-align:left;color:var(--soft);direction:rtl}.grp input[type=number]{direction:ltr;appearance:textfield;-moz-appearance:textfield}.grp select{text-align-last:left}.grp :is(input[type=date],input[type=time]){direction:ltr;flex:0 1 160px;margin-inline-start:auto;appearance:none;-webkit-appearance:none}.grp :is(input,select):focus{color:var(--ink);outline:0}
 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:31px;min-height:0;flex:none;margin-inline-start:auto;border-radius:16px;background:light-dark(#8e8e93,#636366);position:relative;cursor:pointer;transition:background .2s}input[type=checkbox]::after{content:"";position:absolute;top:2px;right:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0003;transition:right .2s}input[type=checkbox]:checked{background:var(--blue)}input[type=checkbox]:checked::after{right:22px}
 #after{text-align:center;color:var(--soft);font-size:15px}#after b{color:var(--ink);font-weight:600}
 .who{display:grid;justify-items:center;text-align:center;gap:2px}.who .av{width:76px;height:76px;font-size:30px;margin-bottom:8px}.who h2{font-size:26px}
 #dBal{font-size:50px;font-weight:700;letter-spacing:-.035em;line-height:1.15}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.acts button{background:var(--card);border-radius:16px;color:var(--link);display:grid;justify-items:center;gap:4px;padding:12px 4px;font-size:14px;font-weight:600}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.acts button{background:var(--card);border-radius:16px;color:var(--link);display:grid;justify-items:center;gap:4px;padding:12px 4px;font-size:14px;font-weight:600}
 .steps{list-style:none;margin:0;padding:4px 16px}.steps li{display:flex;gap:14px;align-items:center;padding:14px 0}.steps li+li{border-top:.5px solid var(--line)}.steps svg{color:var(--link);flex:none}
 #toast{position:fixed;inset-inline:16px;bottom:calc(84px + var(--sb));margin:auto;width:fit-content;max-width:calc(100% - 32px);background:light-dark(#1c1c1e,#f5f5f7);color:light-dark(#fff,#1c1c1e);border-radius:25px;padding:3px 20px;display:flex;align-items:center;gap:16px;min-height:50px;z-index:9;box-shadow:0 8px 28px #0004;font-size:15px}dialog #toast{bottom:calc(24px + var(--sb))}#toast button{font-weight:600;color:light-dark(#7ebcff,#0066cc)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
@@ -129,6 +131,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-sum" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-10"/></symbol>
 <symbol id="i-ppl" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18.500 14.600c1.900.9 3 2.900 3 5.400"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="15.500" rx="3.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></symbol>
 <symbol id="i-act" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol>
 <symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
@@ -155,20 +158,27 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 
 <main>
 <section class="view" id="v-sum">
-  <header><h1 id="hi">שלום 🌸</h1></header>
-  <div id="hero"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#spray" x="-120" y="-120" width="240" height="240"/></svg><p class="lab">חייבים לי</p><bdi id="total">₪0</bdi><p class="lab" id="who"></p>
-    <div id="track"><i style="width:0"></i></div><div class="foot"><span id="fPaid"></span><span id="fPct"></span></div></div>
+  <header><h1 id="hi">שלום 🌸</h1><button class="round" id="gear" data-t="set" aria-label="הגדרות"><svg width="24" height="24"><use href="#i-set"/></svg></button></header>
+  <div id="hero"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#spray" x="-120" y="-120" width="240" height="240"/></svg><p class="lab">הכנסות ששולמו החודש</p><bdi id="total">₪0</bdi><p class="lab" id="who"></p>
+    <div class="foot"><span id="fOwe"></span><span id="fWho"></span></div></div>
   <div class="card blank" id="welcome"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><span class="ic nofl"><svg width="30" height="30"><use href="#i-book"/></svg></span><h2>מתחילים בתלמיד אחד</h2><p class="soft">מוסיפים שם ומחיר לשעה, רושמים שיעורים ותשלומים, והחוב מתעדכן לבד.</p><button class="pill" data-new>הוספת תלמיד</button></div>
-  <div class="card" id="month"><div class="top"><button id="mPrev" aria-label="חודש קודם"><svg width="20" height="20"><use href="#i-r"/></svg></button><strong id="mName"></strong><button id="mNext" aria-label="חודש הבא"><svg width="20" height="20"><use href="#i-l"/></svg></button></div>
-    <dl><div><dt>שעות</dt><dd id="mH"></dd></div><div><dt>שווי שיעורים</dt><dd id="mL"></dd></div><div><dt>שולם לי</dt><dd id="mP"></dd></div></dl><div id="bars" role="group" aria-label="שווי השיעורים לפי חודש"></div></div>
+  <div class="card" id="month"><div class="top"><button id="mPrev" aria-label="שבוע קודם"><svg width="20" height="20"><use href="#i-r"/></svg></button><strong id="mName"></strong><button id="mNext" aria-label="שבוע הבא"><svg width="20" height="20"><use href="#i-l"/></svg></button></div>
+    <dl><div><dt>שעות</dt><dd id="mH"></dd></div><div><dt>שווי שיעורים</dt><dd id="mL"></dd></div><div><dt>שולם לי</dt><dd id="mP"></dd></div></dl><div id="bars" role="group" aria-label="שווי השיעורים לפי שבוע"></div></div>
   <div class="sec" id="oweH"><h2>לגבייה</h2><button class="link" id="allP">כל התלמידים</button></div>
   <ul class="rows card" id="owe"></ul>
+  <div class="sec" id="nextH"><h2>השיעורים הקרובים</h2><button class="link" id="allC">כל היומן</button></div>
+  <ul class="rows card" id="next"></ul>
 </section>
 
 <section class="view" id="v-ppl" hidden>
   <header><h1>תלמידים</h1><button class="round" data-new aria-label="הוספת תלמיד"><svg width="22" height="22"><use href="#i-plus"/></svg></button></header>
   <div class="find" id="tools"><input id="q" type="search" placeholder="חיפוש" aria-label="חיפוש תלמיד"><select id="sort" aria-label="מיון"><option value="b">לפי חוב</option><option value="n">לפי שם</option><option value="d">לפי שיעור אחרון</option></select></div>
   <ul class="rows card" id="list"></ul>
+</section>
+
+<section class="view" id="v-cal" hidden>
+  <header><h1>יומן</h1><button class="round" id="calNew" aria-label="קביעת שיעור"><svg width="22" height="22"><use href="#i-plus"/></svg></button></header>
+  <div id="agenda" style="display:grid;gap:14px"></div>
 </section>
 
 <section class="view" id="v-act" hidden>
@@ -178,6 +188,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 </section>
 
 <section class="view" id="v-set" hidden>
+  <button class="back" id="setBack"><svg width="22" height="22"><use href="#i-r"/></svg>חזרה</button>
   <header><h1>הגדרות</h1><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg></header>
   <div class="card" id="look"><div id="cols" role="radiogroup" aria-label="צבע האפליקציה"></div>
     <div class="seg" id="modes" role="group" aria-label="בהיר או כהה"><button data-m="light">בהיר</button><button data-m="dark">כהה</button><button data-m="auto">אוטומטי</button></div>
@@ -192,16 +203,16 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 
 <nav id="tabs" aria-label="ניווט">
   <button data-t="sum" aria-current="page"><svg width="26" height="26"><use href="#i-sum"/></svg>סיכום</button>
-  <button data-t="ppl"><svg width="26" height="26"><use href="#i-ppl"/></svg>תלמידים</button>
+  <button data-t="cal"><svg width="26" height="26"><use href="#i-cal"/></svg>יומן</button>
   <button id="plus" aria-label="רישום חדש"><svg width="28" height="28" style="stroke-width:2.2"><use href="#i-plus"/></svg></button>
+  <button data-t="ppl"><svg width="26" height="26"><use href="#i-ppl"/></svg>תלמידים</button>
   <button data-t="act"><svg width="26" height="26"><use href="#i-act"/></svg>פעילות</button>
-  <button data-t="set"><svg width="26" height="26"><use href="#i-set"/></svg>הגדרות</button>
 </nav>
 
 <dialog id="detail" aria-labelledby="dName"><div class="in">
   <div class="head"><button id="dClose"><svg width="22" height="22"><use href="#i-r"/></svg>חזרה</button><h3></h3><button class="ok" id="dEdit">עריכה</button></div>
   <svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><svg class="fl b" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><div class="who"><span class="av" id="dAv" aria-hidden="true"></span><h2 id="dName"></h2><p id="dLab" class="soft"></p><bdi id="dBal"></bdi><p id="dSum" class="soft" style="font-size:15px"></p><p id="dNote" style="font-size:15px"></p></div>
-  <div class="acts"><button id="dL"><svg width="24" height="24"><use href="#i-book"/></svg>שיעור</button><button id="dP"><svg width="24" height="24"><use href="#i-pay"/></svg>תשלום</button><button id="dMsg"><svg width="24" height="24"><use href="#i-msg"/></svg>תזכורת</button></div>
+  <div class="acts"><button id="dL"><svg width="24" height="24"><use href="#i-book"/></svg>שיעור</button><button id="dP"><svg width="24" height="24"><use href="#i-pay"/></svg>תשלום</button><button id="dC"><svg width="24" height="24"><use href="#i-cal"/></svg>קביעה</button><button id="dMsg"><svg width="24" height="24"><use href="#i-msg"/></svg>תזכורת</button></div>
   <ul class="rows card" id="hist"></ul>
 </div></dialog>
 
@@ -220,7 +231,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 <dialog id="ent" aria-labelledby="eTitle"><form id="entry" class="in" novalidate>
   <div class="head"><button type="button" data-close>ביטול</button><h3 id="eTitle"></h3></div>
   <div class="seg" id="seg"><button type="button" id="tL">שיעור</button><button type="button" id="tP">תשלום</button></div>
-  <div id="pick" role="group" aria-label="בחירת תלמיד"></div>
+  <div id="pick" class="pick" role="group" aria-label="בחירת תלמיד"></div>
   <div id="boxL"><div class="big"><button type="button" id="hUp" aria-label="עוד רבע שעה"><svg width="24" height="24"><use href="#i-plus"/></svg></button><input id="eH" type="number" inputmode="decimal" min="0" step="any" aria-label="מספר שעות"><button type="button" id="hDn" aria-label="פחות רבע שעה"><svg width="24" height="24"><use href="#i-min"/></svg></button></div><p>שעות</p>
     <div class="chips" id="chips"><button type="button" data-h="0.75">45 דק׳</button><button type="button" data-h="1">שעה</button><button type="button" data-h="1.5">שעה וחצי</button><button type="button" data-h="2">שעתיים</button></div></div>
   <div id="boxP"><div class="big"><input id="eA" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="סכום ששולם בשקלים" style="width:260px"></div><p>שקלים</p><button type="button" id="full"></button></div>
@@ -232,6 +243,23 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
     <label id="spotRow"><span>שולם במקום</span><input id="eSpot" type="checkbox"></label></div>
   <p id="after" aria-live="polite"></p>
   <button class="pill" id="eSave">שמירה</button><button type="button" class="pill alt red" id="eDel">מחיקה</button>
+</form></dialog>
+
+<dialog id="pl" aria-labelledby="pTitle"><form id="pForm" class="in" novalidate>
+  <div class="head"><button type="button" data-close>ביטול</button><h3 id="pTitle"></h3></div>
+  <div id="pPick" class="pick" role="group" aria-label="בחירת תלמיד"></div>
+  <div class="grp card">
+    <label><span>תאריך</span><input id="pD" type="date"></label>
+    <label><span>שעה</span><input id="pT" type="time"></label>
+    <label><span>משך</span><select id="pH"></select></label>
+    <label><span>חוזר כל שבוע</span><input id="pW" type="checkbox"></label>
+    <label><span>הערה</span><input id="pN" maxlength="200" placeholder="לא חובה"></label></div>
+  <div class="grp card"><label><span>הוספה ליומן בטלפון</span><input id="pA" type="checkbox"></label>
+    <label id="pKRow"><span>איזה יומן</span><select id="pK"><option value="apple">היומן של אייפון</option><option value="google">Google Calendar</option></select></label></div>
+  <p class="hint" id="pHint"></p>
+  <p id="pWarn" class="red" role="status" style="text-align:center;font-size:15px"></p>
+  <button class="pill" id="pSave">שמירה</button>
+  <button type="button" class="pill alt" id="pSkip"></button><button type="button" class="pill alt red" id="pDel"></button>
 </form></dialog>
 
 <dialog id="nm" aria-labelledby="nTitle"><form id="nForm" class="in" novalidate>
@@ -270,13 +298,16 @@ const load=()=>{const t=localStorage.getItem(KEY);if(!t)return{};const o=JSON.pa
 const save=o=>{localStorage.setItem(KEY,JSON.stringify(o));refresh()};
 const change=f=>{const o=load();f(o);save(o)};
 const setEntries=(sid,es)=>change(o=>{if(!o[sid])throw Error('missing');const e=o[sid].entries||={};for(const k in es)if(es[k])e[k]=es[k];else delete e[k]});
-let people=[],mon=today().slice(0,7),end=mon,filter='',shown=60,openId=null,stuId=null,armed=false,mode='l',edit=null,sel=null,dateTouched=false,undoFn=null,tT;
+// Planned lessons, under their own key: {id:{s:student,d:first date,t:'16:30',h,w:weekly,n,x:{date:'done'|'off'}}}
+const loadPlan=()=>{const t=localStorage.getItem(KEY+'.plan');if(!t)return{};const o=JSON.parse(t);if(!o||typeof o!=='object'||Array.isArray(o))throw Error('bad plan');return o};
+const changePlan=f=>{const o=loadPlan();f(o);localStorage.setItem(KEY+'.plan',JSON.stringify(o));refresh()};
+let plan={},pEdit=null,pSel=null,fromPlan=null,people=[],wk=null,end=null,filter='',shown=60,openId=null,stuId=null,armed=false,mode='l',edit=null,sel=null,dateTouched=false,undoFn=null,tT;
 const get=id=>people.find(p=>p.id===id);
 const items=p=>Object.entries(p.entries||{}).filter(([,e])=>e&&typeof e==='object').map(([id,e])=>({...e,id,sid:p.id}));
 const calc=p=>{let l=0,pd=0,h=0,last='';for(const e of items(p))if(e.k==='l'){l+=+e.a||0;h+=+e.h||0;if(e.d>last)last=e.d}else pd+=+e.a||0;return{l:r2(l),pd:r2(pd),h:r2(h),last,bal:r2((+p.opening||0)+l-pd)}};
 const word=b=>b>0?'חוב':b<0?'יתרת זכות':'אין חוב',byName=(a,b)=>String(a.name).localeCompare(String(b.name),'he');
-function refresh(){try{people=Object.entries(load()).map(([id,p])=>({...p,id}));render()}catch{toast('לא הצלחנו לקרוא את הנתונים. לא נמחק דבר, ואפשר לשחזר מגיבוי.')}}
-addEventListener('storage',e=>{if(e.key===KEY)refresh()});
+function refresh(){try{plan=loadPlan();people=Object.entries(load()).map(([id,p])=>({...p,id}));render()}catch{toast('לא הצלחנו לקרוא את הנתונים. לא נמחק דבר, ואפשר לשחזר מגיבוי.')}}
+addEventListener('storage',e=>{if(e.key===KEY||e.key===KEY+'.plan')refresh()});
 
 // toast and sheets
 const host=()=>all('dialog[open]').pop()||document.body;
@@ -299,7 +330,7 @@ const pos={};let tab='sum';
 function go(t){pos[tab]=scrollY;tab=t;for(const v of all('.view'))v.hidden=v.id!=='v-'+t;for(const b of all('#tabs [data-t]'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('nav').textContent=document.querySelector('#v-'+t+' h1').textContent;scrollTo(0,pos[t]||0);bar()}
 const bar=()=>$('nav').classList.toggle('on',scrollY>46);addEventListener('scroll',bar,{passive:true});
 $('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){if(t===tab)scrollTo({top:0,behavior:'smooth'});else go(t)}};
-$('allP').onclick=()=>go('ppl');
+$('allP').onclick=()=>go('ppl');$('allC').onclick=()=>go('cal');$('gear').onclick=()=>go('set');$('setBack').onclick=()=>go('sum');
 $('plus').onclick=()=>people.some(p=>!p.off)?start('l'):openStu();
 for(const b of all('[data-new]'))b.onclick=()=>openStu();
 
@@ -307,25 +338,27 @@ const row=(p,c,extra='')=>`<li><button class="go" data-id="${esc(p.id)}"><span c
 const erow=(e,name)=>`<li><button class="go" data-e="${esc(e.id)}" data-s="${esc(e.sid)}"><span class="ic ${e.k==='p'?'p':''}">${icon(e.k==='l'?'book':'pay')}</span><span><b>${name?esc(name):e.k==='l'?'שיעור':'תשלום'}</b><small>${name?(e.k==='l'?'שיעור, ':'תשלום, '):esc(fd(e.d))+', '}${e.k==='l'?hrs(e.h):esc(e.m||'')}${e.n?', '+esc(e.n):''}</small></span><span class="end ${e.k==='p'?'green':''}"><bdi>${e.k==='p'?'\u200e-':''}${nis(e.a)}</bdi></span></button></li>`;
 function render(){
   const rs=people.map(p=>({p,c:calc(p)})),ow=rs.filter(r=>r.c.bal>0).sort((a,b)=>b.c.bal-a.c.bal),none=!people.length;
-  $('welcome').hidden=!none;for(const i of['hero','month','oweH','owe','tools'])$(i).hidden=none;
-  $('total').textContent=nis(ow.reduce((s,r)=>s+r.c.bal,0));$('who').textContent=!ow.length?'הכול שולם':ow.length===1?'תלמיד אחד':ow.length+' תלמידים';
-  const due=rs.reduce((s,r)=>s+r.c.l+(+r.p.opening||0),0),paid=rs.reduce((s,r)=>s+r.c.pd,0),pct=due>0?Math.min(100,Math.floor(paid/due*100)):0;
-  $('track').firstElementChild.style.width=pct+'%';$('fPaid').textContent='שולם עד היום '+nis(paid);$('fPct').textContent=pct+'%';
+  $('welcome').hidden=!none;for(const i of['hero','month','oweH','owe','nextH','next','tools'])$(i).hidden=none;
+  const now=today().slice(0,7),got=people.flatMap(items).filter(e=>e.k==='p'&&String(e.d).startsWith(now)),debt=ow.reduce((s,r)=>s+r.c.bal,0);
+  $('total').textContent=nis(got.reduce((s,e)=>s+(+e.a||0),0));$('who').textContent=(got.length===1?'תשלום אחד':got.length?got.length+' תשלומים':'עוד אין תשלומים')+' ב'+day(now+'-01').toLocaleDateString('he-IL',{month:'long'});
+  $('fOwe').textContent=debt>0?'עוד לא שולם '+nis(debt):'אין חובות פתוחים';$('fWho').textContent=!ow.length?'':ow.length===1?'תלמיד אחד':ow.length+' תלמידים';
   $('owe').innerHTML=ow.slice(0,4).map(r=>row(r.p,r.c,`<button class="pay" data-pay="${esc(r.p.id)}" aria-label="רישום תשלום של ${esc(r.p.name)}">שולם</button>`)).join('')||'<li class="no">אין חובות פתוחים</li>';
-  month();list(rs);feed();backupInfo();if(openId)detail();
+  month();list(rs);feed();agenda();backupInfo();if(openId)detail();
 }
-const mk=(m,n)=>{const[y,k]=m.split('-').map(Number);return iso(new Date(y,k-1+n,1)).slice(0,7)},mD=(m,o)=>day(m+'-01').toLocaleDateString('he-IL',o);
+// weeks run Sunday to Saturday and are named by their Sunday; wk is null while following the current week
+const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)},sun=s=>plus(s,-day(s).getDay()),dm=s=>+s.slice(8)+'.'+ +s.slice(5,7);
 function month(){
-  if(mon>end)end=mon;if(mon<mk(end,-5))end=mk(mon,5);
-  const ms=[-5,-4,-3,-2,-1,0].map(n=>mk(end,n)),sum={};let h=0,l=0,p=0;
-  for(const s of people)for(const e of items(s)){const m=String(e.d).slice(0,7);if(e.k==='l')sum[m]=(sum[m]||0)+(+e.a||0);if(m===mon){if(e.k==='l'){h+=+e.h||0;l+=+e.a||0}else p+=+e.a||0}}
-  const top=Math.max(1,...ms.map(m=>sum[m]||0)),f=document.activeElement?.id;
-  $('mName').textContent=mD(mon,{month:'long',year:'numeric'});$('mH').textContent=num(h);$('mL').textContent=nis(l);$('mP').textContent=nis(p);$('mNext').disabled=mon>=today().slice(0,7);
-  $('bars').innerHTML=ms.map(m=>`<button id="m-${m}" data-m="${m}" aria-pressed="${m===mon}" aria-label="${mD(m,{month:'long',year:'numeric'})}, ${nis(sum[m]||0)}"><i style="--h:${Math.round((sum[m]||0)/top*100)}%"></i>${mD(m,{month:'short'})}</button>`).join('');
+  const cur=sun(today()),w=wk||cur;if(!end||w>end||(!wk&&end!==cur))end=w;if(w<plus(end,-35))end=plus(w,35);
+  const ws=[-35,-28,-21,-14,-7,0].map(n=>plus(end,n)),sum={};let h=0,l=0,p=0;
+  for(const s of people)for(const e of items(s)){const k=sun(String(e.d));if(e.k==='l')sum[k]=(sum[k]||0)+(+e.a||0);if(k===w){if(e.k==='l'){h+=+e.h||0;l+=+e.a||0}else p+=+e.a||0}}
+  const top=Math.max(1,...ws.map(k=>sum[k]||0)),f=document.activeElement?.id,range=k=>dm(k)+' עד '+dm(plus(k,6));
+  $('mName').textContent=(w===cur?'השבוע, ':w===plus(cur,-7)?'שבוע שעבר, ':'')+range(w);$('mH').textContent=num(h);$('mL').textContent=nis(l);$('mP').textContent=nis(p);$('mNext').disabled=w>=cur;
+  $('bars').innerHTML=ws.map(k=>`<button id="m-${k}" data-m="${k}" aria-pressed="${k===w}" aria-label="${range(k)}, ${nis(sum[k]||0)}"><i style="--h:${Math.round((sum[k]||0)/top*100)}%"></i>${dm(k)}</button>`).join('');
   if(f?.startsWith('m-'))$(f)?.focus();
 }
-$('bars').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m&&m<=today().slice(0,7)){mon=m;month()}};
-$('mPrev').onclick=()=>{mon=mk(mon,-1);month()};$('mNext').onclick=()=>{mon=mk(mon,1);month()};
+const toWeek=k=>{const c=sun(today());if(k<=c){wk=k===c?null:k;month()}};
+$('bars').onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(k)toWeek(k)};
+$('mPrev').onclick=()=>toWeek(plus(wk||sun(today()),-7));$('mNext').onclick=()=>toWeek(plus(wk||sun(today()),7));
 function list(rs=people.map(p=>({p,c:calc(p)}))){
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
   $('list').innerHTML=rs.filter(r=>String(r.p.name).toLowerCase().includes(q)).sort((a,b)=>(!!a.p.off-!!b.p.off)||(s==='b'?b.c.bal-a.c.bal:s==='d'?b.c.last.localeCompare(a.c.last):0)||byName(a.p,b.p)).map(r=>row(r.p,r.c)).join('')||`<li class="no">${people.length?'לא נמצא תלמיד בשם הזה':'עוד אין תלמידים. לוחצים על הפלוס למעלה כדי להוסיף.'}</li>`;
@@ -349,7 +382,7 @@ function detail(){
   $('hist').innerHTML=items(p).sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.t-a.t).map(e=>erow(e)).join('')||'<li class="no">עוד אין שיעורים או תשלומים</li>';
 }
 $('detail').addEventListener('close',()=>openId=null);$('dClose').onclick=()=>$('detail').close();
-$('dL').onclick=()=>start('l',openId);$('dP').onclick=()=>start('p',openId);$('dEdit').onclick=()=>openStu(openId);
+$('dL').onclick=()=>start('l',openId);$('dP').onclick=()=>start('p',openId);$('dEdit').onclick=()=>openStu(openId);$('dC').onclick=()=>openPlan(null,null,openId);
 $('dMsg').onclick=async()=>{const p=get(openId),m=`היי, תזכורת קטנה לגבי השיעורים של ${p.name}: נשארו לתשלום ${nis(calc(p).bal)}. תודה!`;
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text:m})}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(m);toast('התזכורת הועתקה, אפשר להדביק בהודעה')}catch{toast(m)}};
@@ -365,7 +398,7 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(!b||edit)return;sel=
 function setMode(m){mode=m;$('tL').setAttribute('aria-pressed',m==='l');$('tP').setAttribute('aria-pressed',m==='p');$('boxL').hidden=$('rRow').hidden=m!=='l';$('boxP').hidden=$('mRow').hidden=m!=='p';$('spotRow').hidden=!!edit||m!=='l';$('seg').hidden=!!edit;$('eDel').hidden=!edit;$('eTitle').textContent=edit?(m==='l'?'עריכת שיעור':'עריכת תשלום'):'רישום חדש';preview()}
 $('tL').onclick=()=>setMode('l');$('tP').onclick=()=>setMode('p');
 const showEnt=()=>{open('ent');pick();seen()};
-function start(m,id){edit=null;dateTouched=false;sel=id||(get(sel)&&!get(sel).off?sel:people.filter(p=>!p.off).sort(byName)[0].id);$('eH').value=1;$('eR').value=get(sel).rate;$('eA').value='';$('eN').value='';$('eM').value='מזומן';$('eSpot').checked=false;$('eD').value=today();setMode(m);showEnt()}
+function start(m,id){edit=null;fromPlan=null;dateTouched=false;sel=id||(get(sel)&&!get(sel).off?sel:people.filter(p=>!p.off).sort(byName)[0].id);$('eH').value=1;$('eR').value=get(sel).rate;$('eA').value='';$('eN').value='';$('eM').value='מזומן';$('eSpot').checked=false;$('eD').value=today();setMode(m);showEnt()}
 function editEntry(sid,id){const e=get(sid)?.entries?.[id];if(!e)return;edit={sid,id};sel=sid;dateTouched=true;$('eD').value=e.d;$('eN').value=e.n||'';if(e.k==='l'){$('eH').value=e.h;$('eR').value=e.r}else{$('eA').value=e.a;$('eM').value=e.m||'אחר'}setMode(e.k);showEnt()}
 const step=n=>{$('eH').value=Math.max(.25,r2((val('eH')||0)+n));preview()};$('hUp').onclick=()=>step(.25);$('hDn').onclick=()=>step(-.25);
 $('chips').onclick=e=>{const h=e.target.dataset.h;if(h){$('eH').value=h;preview()}};
@@ -381,8 +414,55 @@ $('entry').onsubmit=ev=>{ev.preventDefault();const p=get(sel);if(!p||!$('ent').o
   else{const a=r2(val('eA'));if(!(a>0))return toast('צריך למלא סכום גדול מאפס');e={k:'p',d,a,m:$('eM').value,n,t}}
   set[id]=e;if(mode==='l'&&!edit&&$('eSpot').checked&&e.a>0)set[uid()]={k:'p',d,a:e.a,m:'שולם במקום',n:'',t:t+1};
   const back=Object.fromEntries(Object.keys(set).map(k=>[k,k===id&&old?old:null]));
-  if(attempt(()=>setEntries(sid,set))){$('ent').close();toast(old?'השינוי נשמר':e.k==='l'?'השיעור נרשם':'התשלום נרשם',()=>setEntries(sid,back));if(e.k==='p'&&!old&&calc(get(sid)).bal===0)petals()}};
+  const fp=!edit&&e.k==='l'&&fromPlan&&plan[fromPlan.id]?.s===sid?fromPlan:null;if(attempt(()=>{setEntries(sid,set);if(fp)mark(fp.id,fp.d,'done')})){$('ent').close();toast(old?'השינוי נשמר':e.k==='l'?'השיעור נרשם':'התשלום נרשם',()=>{setEntries(sid,back);if(fp)mark(fp.id,fp.d,null)});if(e.k==='p'&&!old&&calc(get(sid)).bal===0)petals()}};
 $('eDel').onclick=()=>{const{sid,id}=edit,e=get(sid)?.entries?.[id];if(e&&attempt(()=>setEntries(sid,{[id]:null}))){$('ent').close();toast(e.k==='l'?'השיעור נמחק':'התשלום נמחק',()=>setEntries(sid,{[id]:e}))}};
+
+// calendar of planned lessons
+const mark=(id,d,v)=>changePlan(o=>{if(!o[id])return;const x=o[id].x||={};if(v)x[d]=v;else delete x[d]});
+const at=(d,t)=>{const[h,m]=String(t).split(':').map(Number),r=day(d);r.setHours(h,m);return r};
+const hm=x=>p2(x.getHours())+':'+p2(x.getMinutes()),endOf=(p,d)=>new Date(+at(d,p.t)+p.h*36e5);
+// Every date a plan falls on between two days, without the ones recorded or cancelled.
+function dates(id,p,from,to){const r=[];let d=p.d;if(p.w&&d<from)d=plus(d,Math.ceil(Math.round((day(from)-day(d))/864e5)/7)*7);for(;d<=to;d=plus(d,7)){if(d>=from&&!p.x?.[d])r.push({id,p,d,on:at(d,p.t),end:endOf(p,d)});if(!p.w)break}return r}
+function occ(){const now=new Date(),t=today(),all=Object.entries(plan).filter(([,p])=>p&&get(p.s)).flatMap(([id,p])=>dates(id,p,plus(t,-30),p.w?plus(t,21):'9999-12-31')).sort((a,b)=>a.on-b.on);return{late:all.filter(o=>o.end<=now),next:all.filter(o=>o.end>now)}}
+const dayN=s=>s===plus(today(),1)?'מחר':dayName(s);
+const prow=(o,date,late)=>`<li><button class="go t" data-p="${esc(o.id)}" data-d="${esc(o.d)}"><span class="tm">${hm(o.on)}</span><span><b>${esc(get(o.p.s).name)}</b><small>${date?esc(dayN(o.d))+', ':''}עד ${hm(o.end)}${o.p.w?', כל שבוע':''}${o.p.n?', '+esc(o.p.n):''}</small></span></button>${late?`<button class="pay" data-r="${esc(o.id)}" data-d="${esc(o.d)}" aria-label="רישום השיעור עם ${esc(get(o.p.s).name)}">רישום</button>`:''}</li>`;
+function agenda(){
+  const{late,next}=occ(),g=new Map();for(const o of next)g.has(o.d)?g.get(o.d).push(o):g.set(o.d,[o]);
+  $('next').innerHTML=[...late.slice(-2).map(o=>prow(o,true,true)),...next.slice(0,3).map(o=>prow(o,true))].join('')||'<li><button class="go" data-new-p><span class="ic">'+icon('cal')+'</span><span><b>קביעת שיעור</b><small>מתי ועם מי השיעור הבא?</small></span></button></li>';
+  $('agenda').innerHTML=(late.length?`<h3 class="day">כבר היו, מחכים לרישום</h3><ul class="rows card">${late.map(o=>prow(o,true,true)).join('')}</ul>`:'')+[...g].map(([d,os])=>`<h3 class="day">${esc(dayN(d))}</h3><ul class="rows card">${os.map(o=>prow(o)).join('')}</ul>`).join('')||`<div class="card blank"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><h2>עוד לא נקבעו שיעורים</h2><p class="soft">כותבים מתי השיעור ועם מי, והוא יופיע כאן.</p><button class="pill" data-new-p>קביעת שיעור</button></div>`;
+}
+const newPlan=()=>people.some(p=>!p.off)?openPlan():openStu();
+$('calNew').onclick=newPlan;
+for(const i of['next','agenda'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('newP'in d)newPlan();else if(d.p)openPlan(d.p,d.d);else if(d.r){const p=plan[d.r];start('l',p.s);fromPlan={id:d.r,d:d.d};$('eH').value=p.h;$('eD').value=d.d;dateTouched=true;preview()}};
+$('pH').innerHTML=[.5,.75,1,1.25,1.5,1.75,2,2.5,3].map(h=>`<option value="${h}">${h<1?h*60+' דקות':h===1?'שעה':h===1.5?'שעה וחצי':h===2?'שעתיים':h===1.25?'שעה ורבע':h===1.75?'שעה ושלושת רבעי':num(h)+' שעות'}</option>`).join('');
+const calPref=()=>{try{return JSON.parse(localStorage.getItem(KEY+'.cal'))||{}}catch{return{}}};
+function planPick(){const ps=people.filter(p=>!p.off||p.id===pSel).sort(byName);$('pPick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===pSel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');$('pPick').style.justifyContent=ps.length*78<$('pl').clientWidth?'center':''}
+$('pPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;pSel=b.dataset.id;for(const c of $('pPick').children)c.setAttribute('aria-pressed',c===b)};
+function openPlan(id,d,sid){const p=id&&plan[id],c=calPref();pEdit=p?{id,d}:null;pSel=p?p.s:sid||people.filter(x=>!x.off).sort(byName)[0].id;
+  const n=new Date();n.setHours(n.getHours()+1,0);$('pTitle').textContent=p?'עריכת שיעור ביומן':'קביעת שיעור';$('pD').value=p?d:iso(n);$('pT').value=p?p.t:hm(n);$('pH').value=p?p.h:1;$('pW').checked=!!p?.w;$('pN').value=p?.n||'';$('pA').checked=!p&&!!c.on;$('pK').value=c.k||'apple';
+  $('pSkip').hidden=!p?.w;$('pDel').hidden=!p;if(p){$('pSkip').textContent='ביטול רק ב-'+fd(d);$('pDel').textContent=p.w?'מחיקת השיעור הקבוע':'מחיקה'}planInfo();open('pl');planPick();$('pPick').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
+function planInfo(){$('pKRow').hidden=!$('pA').checked;$('pHint').textContent=$('pA').checked?'אחרי השמירה ייפתח היומן, ושם מאשרים את ההוספה.'+($('pW').checked?' השיעור יחזור שם כל שבוע.':''):pEdit?'שינוי או מחיקה כאן לא משנים אירוע שכבר נוסף ליומן בטלפון.':'';
+  const d=$('pD').value,t=$('pT').value;let w='';if(d&&t){const a=at(d,t),b=new Date(+a+$('pH').value*36e5);for(const[id,p]of Object.entries(plan)){if(id===pEdit?.id||!get(p.s))continue;const o=dates(id,p,d,d)[0];if(o&&o.on<b&&o.end>a){w=`בשעה הזאת כבר קבוע שיעור עם ${get(p.s).name}`;break}}}$('pWarn').textContent=w}
+$('pForm').addEventListener('input',planInfo);
+$('pForm').onsubmit=ev=>{ev.preventDefault();if(!$('pl').open)return;const d=$('pD').value,t=$('pT').value;if(!d||!t)return toast('צריך לבחור תאריך ושעה');
+  const id=pEdit?.id||uid(),old=pEdit&&plan[id],same=old&&d===pEdit.d,o={s:pSel,d:same?old.d:d,t,h:+$('pH').value,w:$('pW').checked,n:$('pN').value.trim(),x:old?.x||{}},add=$('pA').checked,k=$('pK').value;
+  if(old&&!o.w&&same)o.d=d;if(!same&&o.x[d]){o.x={...o.x};delete o.x[d]}
+  if(!attempt(()=>changePlan(a=>{a[id]=o})))return;
+  if(!old||add)try{localStorage.setItem(KEY+'.cal',JSON.stringify({on:add,k}))}catch{}
+  $('pl').close();toast(old?'השינוי נשמר':'השיעור נקבע',()=>changePlan(a=>{if(old)a[id]=old;else delete a[id]}));if(add)toCalendar(id,{...o,d},k)};
+$('pSkip').onclick=()=>{const{id,d}=pEdit;if(attempt(()=>mark(id,d,'off'))){$('pl').close();toast('השיעור ב-'+fd(d)+' בוטל',()=>mark(id,d,null))}};
+$('pDel').onclick=()=>{const{id}=pEdit,old=plan[id];if(attempt(()=>changePlan(a=>{delete a[id]}))){$('pl').close();toast('השיעור נמחק מהיומן',()=>changePlan(a=>{a[id]=old}))}};
+// Times are written without a zone, so a weekly lesson keeps its hour when the clock changes.
+const stamp=x=>iso(x).replace(/-/g,'')+'T'+hm(x).replace(':','')+'00';
+function ics(id,p){const e=v=>String(v).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n'),enc=new TextEncoder(),fold=l=>{let r='',n=0;for(const c of l){const b=enc.encode(c).length;if(n+b>73){r+='\r\n ';n=1}r+=c;n+=b}return r},name=get(p.s).name;
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//shiurim//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+id+'-'+stamp(at(p.d,p.t))+'@shiurim','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+stamp(at(p.d,p.t)),'DTEND:'+stamp(endOf(p,p.d)),...(p.w?['RRULE:FREQ=WEEKLY']:[]),'SUMMARY:'+e('שיעור עם '+name),...(p.n?['DESCRIPTION:'+e(p.n)]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+e('שיעור עם '+name),'TRIGGER:-PT30M','END:VALARM','END:VEVENT','END:VCALENDAR',''].map(fold).join('\r\n')}
+function toCalendar(id,p,k){const link=(href,x={})=>{const a=Object.assign(document.createElement('a'),{href,...x});document.body.append(a);a.click();a.remove()};
+  if(k==='google')return link('https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'שיעור עם '+get(p.s).name,dates:stamp(at(p.d,p.t))+'/'+stamp(endOf(p,p.d)),ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,...(p.n?{details:p.n}:{}),...(p.w?{recur:'RRULE:FREQ=WEEKLY'}:{})}),{target:'_blank',rel:'noopener'});
+  const t=ics(id,p);if(ios&&!alone)return link('data:text/calendar;charset=utf-8,'+encodeURIComponent(t));
+  const f=new File([t],'lesson.ics',{type:'text/calendar'});
+  if((ios||matchMedia('(pointer:coarse)').matches)&&navigator.canShare?.({files:[f]}))return navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')toast('היומן לא נפתח. השיעור נשמר כאן, ואפשר לנסות עם Google Calendar.')});
+  if(ios)return toast('היומן לא נפתח. השיעור נשמר כאן, ואפשר לנסות עם Google Calendar.');
+  const u=URL.createObjectURL(f);link(u,{download:'lesson.ics'});setTimeout(()=>URL.revokeObjectURL(u),9000)}
 
 // student sheet
 function openStu(id){stuId=id||null;armed=false;const p=id&&get(id);$('sTitle').textContent=p?'עריכת פרטים':'תלמיד חדש';$('sN').value=p?.name||'';$('sR').value=p?.rate??'';$('sO').value=p?.opening||'';$('sT').value=p?.note||'';$('sOff').checked=!!p?.off;$('sOffRow').hidden=$('sDel').hidden=!p;$('sDel').textContent='מחיקת התלמיד';$('sErr').textContent='';open('stu');if(!p)$('sN').focus()}
@@ -395,14 +475,14 @@ $('sDel').onclick=()=>{if(!armed){armed=true;$('sDel').textContent='למחוק �
 
 // backup
 function backupInfo(){const d=localStorage.getItem(KEY+'.backup'),old=!d||(Date.now()-day(d))/864e5>14;$('bkWhen').textContent=d?dayName(d):'עוד לא נשמר';document.querySelector('[data-t=set]').classList.toggle('dot',old&&people.some(p=>items(p).length>4))}
-$('bkOut').onclick=async()=>{let t;try{t=JSON.stringify({app:KEY,saved:today(),name:myName()||'',students:load()},null,1)}catch{return toast('לא הצלחנו לקרוא את הנתונים')}
+$('bkOut').onclick=async()=>{let t;try{t=JSON.stringify({app:KEY,saved:today(),name:myName()||'',students:load(),plan:loadPlan()},null,1)}catch{return toast('לא הצלחנו לקרוא את הנתונים')}
   const name='shiurim-backup-'+today()+'.json',done=()=>{try{localStorage.setItem(KEY+'.backup',today())}catch{}backupInfo()},f=new File([t],name,{type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return done()}catch(e){if(e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);done();toast('קובץ הגיבוי נשמר במכשיר')};
 $('bkIn').onclick=()=>$('bkFile').click();
 $('bkFile').onchange=async()=>{const f=$('bkFile').files[0];if(!f)return;let o;try{o=JSON.parse(await f.text());if(o.app!==KEY||Array.isArray(o.students)||Object.values(o.students).some(p=>!p||typeof p.name!=='string'))throw 0}catch{return toast('זה לא קובץ גיבוי של האפליקציה')}finally{$('bkFile').value=''}
   const n=Object.keys(o.students).length;if(!confirm(`בגיבוי יש ${n===1?'תלמיד אחד':n+' תלמידים'}. השחזור יחליף את כל מה שיש כאן עכשיו. להמשיך?`))return;
-  const was=localStorage.getItem(KEY);if(attempt(()=>save(o.students))){if(!myName()&&typeof o.name==='string'&&o.name)setName(o.name.slice(0,30));toast('הגיבוי שוחזר',()=>{was===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,was);refresh()})}};
+  const was=localStorage.getItem(KEY),wasP=localStorage.getItem(KEY+'.plan'),newP=o.plan&&typeof o.plan==='object'&&!Array.isArray(o.plan)?o.plan:null;if(attempt(()=>{if(newP)localStorage.setItem(KEY+'.plan',JSON.stringify(newP));save(o.students)})){if(!myName()&&typeof o.name==='string'&&o.name)setName(o.name.slice(0,30));toast('הגיבוי שוחזר',()=>{was===null?localStorage.removeItem(KEY):localStorage.setItem(KEY,was);wasP===null?localStorage.removeItem(KEY+'.plan'):localStorage.setItem(KEY+'.plan',wasP);refresh()})}};
 
 // look: color, light or dark, flowers
 const root=document.documentElement,looks=[['pink','ורוד','#ffe0ea','#e2568f'],['lilac','לילך','#ecdffc','#9b66d6'],['peach','אפרסק','#ffe6d9','#f0764f'],['sky','תכלת','#dceeff','#4d97e0'],['classic','קלאסי','#8e8e93','#1c1c1e']];
