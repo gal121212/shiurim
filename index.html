@@ -166,7 +166,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
   <div class="card blank" id="welcome"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><span class="ic nofl"><svg width="30" height="30"><use href="#i-book"/></svg></span><h2>מתחילים בתלמיד אחד</h2><p class="soft">מוסיפים שם ומחיר לשעה, רושמים שיעורים ותשלומים, והחוב מתעדכן לבד.</p><button class="pill" data-new>הוספת תלמיד</button></div>
   <div class="card" id="month"><div class="top"><button id="mPrev" aria-label="שבוע קודם"><svg width="20" height="20"><use href="#i-r"/></svg></button><strong id="mName"></strong><button id="mNext" aria-label="שבוע הבא"><svg width="20" height="20"><use href="#i-l"/></svg></button></div>
     <dl><div><dt>שעות</dt><dd id="mH"></dd></div><div><dt>שווי שיעורים</dt><dd id="mL"></dd></div><div><dt>שולם לי</dt><dd id="mP"></dd></div></dl><div id="bars" role="group" aria-label="שווי השיעורים לפי שבוע"></div></div>
-  <div class="sec" id="nextH"><h2>השיעורים הקרובים</h2><button class="link" id="allC">כל היומן</button></div>
+  <div class="sec" id="nextH"><h2>השיעורים היום</h2><button class="link" id="allC">כל היומן</button></div>
   <ul class="rows card" id="next"></ul>
 </section>
 
@@ -467,7 +467,7 @@ const dayN=s=>s===plus(today(),1)?'מחר':dayName(s);
 const prow=(o,date,late)=>`<li><button class="go t" data-p="${esc(o.id)}" data-d="${esc(o.d)}"><span class="tm${tint(get(o.p.s))}">${hm(o.on)}</span><span><b>${esc(get(o.p.s).name)}</b><small>${date?esc(dayN(o.d))+', ':''}עד ${hm(o.end)}${o.p.w?', כל שבוע':''}${o.p.n?', '+esc(o.p.n):''}</small></span></button>${late?`<button class="pay" data-r="${esc(o.id)}" data-d="${esc(o.d)}" aria-label="רישום השיעור עם ${esc(get(o.p.s).name)}">רישום</button>`:''}</li>`;
 function agenda(){
   const{late,next}=occ(),g=new Map();for(const o of next)g.has(o.d)?g.get(o.d).push(o):g.set(o.d,[o]);
-  $('next').innerHTML=[...late.slice(-2).map(o=>prow(o,true,true)),...next.slice(0,3).map(o=>prow(o,true))].join('')||'<li><button class="go" data-new-p><span class="ic">'+icon('cal')+'</span><span><b>קביעת שיעור</b><small>מתי ועם מי השיעור הבא?</small></span></button></li>';
+  const t=today();$('next').innerHTML=[...late.filter(o=>o.d===t).map(o=>prow(o,false,true)),...next.filter(o=>o.d===t).map(o=>prow(o))].join('')||'<li><button class="go" data-new-p><span class="ic">'+icon('cal')+'</span><span><b>אין שיעורים היום</b><small>לקביעת שיעור חדש</small></span></button></li>';
   $('agenda').innerHTML=(late.length?`<h3 class="day">כבר היו, מחכים לרישום</h3><ul class="rows card">${late.map(o=>prow(o,true,true)).join('')}</ul>`:'')+[...g].map(([d,os])=>`<h3 class="day">${esc(dayN(d))}</h3><ul class="rows card">${os.map(o=>prow(o)).join('')}</ul>`).join('')||`<div class="card blank"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><h2>עוד לא נקבעו שיעורים</h2><p class="soft">כותבים מתי השיעור ועם מי, והוא יופיע כאן.</p><button class="pill" data-new-p>קביעת שיעור</button></div>`;
 }
 const newPlan=()=>people.some(live)?openPlan():openStu();
@@ -521,7 +521,7 @@ $('aNo').onclick=()=>{const o=asking;if(attempt(()=>mark(o.id,o.d,'off'))){$('as
 $('aEdit').onclick=()=>{const{id,p,d}=asking;later.add(akey(asking));$('ask').close();start('l',p.s);fromPlan={id,d};own.add('h');$('eH').value=p.h;$('eN').value=p.n||'';$('eD').value=d;dateTouched=true;preview()};
 $('aLater').onclick=()=>$('ask').close('later');
 $('ask').addEventListener('close',()=>{if(asking&&!plan[asking.id]?.x?.[asking.d])for(const o of occ().late)later.add(akey(o))});
-const tick=()=>{if(document.hidden)return;const k=occ().late.map(akey).join();if(k!==lateKey){lateKey=k;agenda()}askNext()};setInterval(tick,20000);
+const tick=()=>{if(document.hidden)return;const k=today()+occ().late.map(akey).join();if(k!==lateKey){lateKey=k;agenda()}askNext()};setInterval(tick,20000);
 
 // student sheet
 let sCol='';const setCol=c=>{sCol=c;for(const b of $('sCol').children)b.setAttribute('aria-checked',b.dataset.k===c)};
