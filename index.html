@@ -161,7 +161,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
 
 <main>
 <section class="view" id="v-sum">
-  <header id="hello"><h1 id="hi">שלום 🌸</h1><button class="round" id="gear" data-t="set" aria-label="הגדרות"><svg width="24" height="24"><use href="#i-set"/></svg></button></header>
+  <header id="hello"><h1 id="hi">שלום</h1><button class="round" id="gear" data-t="set" aria-label="הגדרות"><svg width="24" height="24"><use href="#i-set"/></svg></button></header>
   <div id="hero"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#spray" x="-120" y="-120" width="240" height="240"/></svg><p class="lab">הכנסות ששולמו החודש</p><bdi id="total">₪0</bdi><p class="lab" id="who"></p>
     <div class="foot"><span id="fOwe"></span><span id="fWho"></span></div></div>
   <div class="card blank" id="welcome"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><span class="ic nofl"><svg width="30" height="30"><use href="#i-book"/></svg></span><h2>מתחילים בתלמיד אחד</h2><p class="soft">מוסיפים שם ומחיר לשעה, רושמים שיעורים ותשלומים, והחוב מתעדכן לבד.</p><button class="pill" data-new>הוספת תלמיד</button></div>
@@ -559,14 +559,14 @@ function look(o){Object.assign(root.dataset,o);const d=root.dataset;
   for(const b of $('cols').children)b.setAttribute('aria-checked',b.dataset.c===d.c);for(const b of $('modes').children)b.setAttribute('aria-pressed',b.dataset.m===d.m);$('flw').checked=d.f!=='off';
   const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.body).backgroundColor;$('tc').content=c.fillStyle;
   if(o)try{localStorage.setItem(KEY+'.look',JSON.stringify({c:d.c,m:d.m,f:d.f!=='off'}))}catch{toast('הבחירה לא נשמרה')}}
-$('cols').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(c)look({c})};$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m)look({m})};$('flw').onchange=()=>look({f:$('flw').checked?'on':'off'});
+$('cols').onclick=e=>{const c=e.target.closest('button')?.dataset.c;if(c)look({c})};$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m)look({m})};$('flw').onchange=()=>{look({f:$('flw').checked?'on':'off'});greet()};
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>look());look();
 function petals(){if(root.dataset.f==='off'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const h=host();
   for(let i=0;i<14;i++){const d=document.createElement('div');d.className='fall';d.style.cssText=`left:${Math.random()*96}%;--t:${2.4+Math.random()*1.8}s;--w:${Math.random()*.9}s;--x:${Math.random()*120-60}px;--r:${Math.random()*600-300}deg`;d.innerHTML='<svg class="fl" width="26" height="44" viewBox="-32 -115 64 117"><use href="#petal"/></svg>';h.append(d);d.onanimationend=()=>d.remove();setTimeout(()=>d.remove(),6000)}}
 
 // greeting; null means never asked, '' means skipped
 const myName=()=>{try{return localStorage.getItem(KEY+'.name')}catch{return ''}};
-function greet(){const n=myName(),h=new Date().getHours(),g=h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':h>=17&&h<21?'ערב טוב':'לילה טוב';$('hi').textContent=(n?`${g}, ${n}`:g)+' 🌸';$('nmNow').textContent=n||'לא נבחר';if(tab==='sum')$('nav').textContent=$('hi').textContent}
+function greet(){const n=myName(),h=new Date().getHours(),g=h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':h>=17&&h<21?'ערב טוב':'לילה טוב';$('hi').textContent=(n?`${g}, ${n}`:g)+(root.dataset.f==='off'?'':' 🌸');$('nmNow').textContent=n||'לא נבחר';if(tab==='sum')$('nav').textContent=$('hi').textContent}
 const setName=n=>{const ok=attempt(()=>localStorage.setItem(KEY+'.name',n));greet();return ok};
 function askName(){$('nN').value=myName()||'';$('nSkip').textContent=myName()===null?'דילוג':'ביטול';open('nm')}
 $('nmSet').onclick=()=>{askName();$('nN').focus()};
