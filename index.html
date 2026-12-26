@@ -196,6 +196,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
   <div class="card set"><button id="bkOut"><svg width="24" height="24"><use href="#i-share"/></svg>שמירת גיבוי<small id="bkWhen"></small></button><button id="bkIn"><svg width="24" height="24"><use href="#i-down"/></svg>שחזור מגיבוי</button></div>
   <p class="hint">הנתונים שמורים רק במכשיר הזה. כדאי לשמור גיבוי פעם בשבועיים, למשל בקבצים או בהודעה לעצמך.</p>
   <div class="card set"><button id="how"><svg width="24" height="24"><use href="#i-home"/></svg>הוספה למסך הבית</button></div>
+  <div class="sec" id="goneH"><h2>תלמידים שנמחקו</h2></div><ul class="rows card" id="gone"></ul>
   <input type="file" id="bkFile" accept=".json,application/json" hidden>
 </section>
 </main>
@@ -212,6 +213,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
   <div class="head"><button id="dClose"><svg width="22" height="22"><use href="#i-r"/></svg>חזרה</button><h3></h3><button class="ok" id="dEdit">עריכה</button></div>
   <svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><svg class="fl b" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><div class="who"><span class="av" id="dAv" aria-hidden="true"></span><h2 id="dName"></h2><p id="dLab" class="soft"></p><bdi id="dBal"></bdi><p id="dSum" class="soft" style="font-size:15px"></p><p id="dNote" style="font-size:15px"></p></div>
   <div class="acts"><button id="dL"><svg width="24" height="24"><use href="#i-book"/></svg>שיעור</button><button id="dP"><svg width="24" height="24"><use href="#i-pay"/></svg>תשלום</button><button id="dC"><svg width="24" height="24"><use href="#i-cal"/></svg>קביעה</button><button id="dMsg"><svg width="24" height="24"><use href="#i-msg"/></svg>תזכורת</button></div>
+  <div id="dGone" style="display:grid;gap:10px"><button class="pill" id="dBack">החזרה לרשימת התלמידים</button><button class="pill alt red" id="dKill"></button></div>
   <ul class="rows card" id="hist"></ul>
 </div></dialog>
 
@@ -226,6 +228,15 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
   <p id="sErr" class="red" role="alert" style="text-align:center"></p>
   <button type="button" id="sDel" class="pill alt red">מחיקת התלמיד</button>
 </form></dialog>
+
+<dialog id="del" aria-labelledby="xTitle"><div class="in">
+  <div class="head"><button data-close>ביטול</button><h3></h3></div>
+  <div class="who"><h2 id="xTitle"></h2><p class="soft" id="xSub"></p></div>
+  <button class="pill" id="xKeep">מחיקה ושמירת ההיסטוריה</button>
+  <p class="hint" style="margin-top:-8px;text-align:center">התלמיד יורד מהרשימות ומהיומן. השיעורים, התשלומים וההכנסות נשארים, ואפשר להחזיר אותו דרך ההגדרות.</p>
+  <button class="pill alt red" id="xAll"></button>
+  <p class="hint" style="margin-top:-8px;text-align:center">מוחק גם את כל השיעורים והתשלומים, והסכומים בסיכום ישתנו.</p>
+</div></dialog>
 
 <dialog id="ent" aria-labelledby="eTitle"><form id="entry" class="in" novalidate>
   <div class="head"><button type="button" data-close>ביטול</button><h3 id="eTitle"></h3></div>
@@ -308,7 +319,7 @@ const setEntries=(sid,es)=>change(o=>{if(!o[sid])throw Error('missing');const e=
 const loadPlan=()=>{const t=localStorage.getItem(KEY+'.plan');if(!t)return{};const o=JSON.parse(t);if(!o||typeof o!=='object'||Array.isArray(o))throw Error('bad plan');return o};
 const changePlan=f=>{const o=loadPlan();f(o);localStorage.setItem(KEY+'.plan',JSON.stringify(o));refresh()};
 let plan={},pEdit=null,pSel=null,fromPlan=null,people=[],wk=null,end=null,filter='',shown=60,openId=null,stuId=null,armed=false,mode='l',edit=null,sel=null,dateTouched=false,undoFn=null,tT;
-const get=id=>people.find(p=>p.id===id);
+const get=id=>people.find(p=>p.id===id),live=p=>p&&!p.off&&!p.gone;
 const items=p=>Object.entries(p.entries||{}).filter(([,e])=>e&&typeof e==='object').map(([id,e])=>({...e,id,sid:p.id}));
 const calc=p=>{let l=0,pd=0,h=0,last='';for(const e of items(p))if(e.k==='l'){l+=+e.a||0;h+=+e.h||0;if(e.d>last)last=e.d}else pd+=+e.a||0;return{l:r2(l),pd:r2(pd),h:r2(h),last,bal:r2((+p.opening||0)+l-pd)}};
 const word=b=>b>0?'חוב':b<0?'יתרת זכות':'אין חוב',byName=(a,b)=>String(a.name).localeCompare(String(b.name),'he');
@@ -337,19 +348,19 @@ function go(t){pos[tab]=scrollY;tab=t;for(const v of all('.view'))v.hidden=v.id!
 const bar=()=>$('nav').classList.toggle('on',scrollY>46);addEventListener('scroll',bar,{passive:true});
 $('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){if(t===tab)scrollTo({top:0,behavior:'smooth'});else go(t)}};
 $('allP').onclick=()=>go('ppl');$('allC').onclick=()=>go('cal');$('gear').onclick=()=>go('set');$('setBack').onclick=()=>go('sum');
-$('plus').onclick=()=>people.some(p=>!p.off)?start('l'):openStu();
+$('plus').onclick=()=>people.some(live)?start('l'):openStu();
 for(const b of all('[data-new]'))b.onclick=()=>openStu();
 
-const row=(p,c,extra='')=>`<li><button class="go" data-id="${esc(p.id)}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span><b>${esc(p.name)}</b><small>${p.off?'לא לומד כרגע':c.last?'שיעור אחרון '+fd(c.last):'עוד אין שיעורים'}</small></span><span class="end ${c.bal>0?'':'soft'}"><bdi>${nis(Math.abs(c.bal))}</bdi>${c.bal<=0?`<small>${word(c.bal)}</small>`:''}</span></button>${extra}</li>`;
+const row=(p,c,extra='')=>`<li><button class="go" data-id="${esc(p.id)}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span><b>${esc(p.name)}</b><small>${p.gone?'נמחק מהרשימה':p.off?'לא לומד כרגע':c.last?'שיעור אחרון '+fd(c.last):'עוד אין שיעורים'}</small></span><span class="end ${c.bal>0?'':'soft'}"><bdi>${nis(Math.abs(c.bal))}</bdi>${c.bal<=0?`<small>${word(c.bal)}</small>`:''}</span></button>${extra}</li>`;
 const erow=(e,name)=>`<li><button class="go" data-e="${esc(e.id)}" data-s="${esc(e.sid)}"><span class="ic ${e.k==='p'?'p':''}">${icon(e.k==='l'?'book':'pay')}</span><span><b>${name?esc(name):e.k==='l'?'שיעור':'תשלום'}</b><small>${name?(e.k==='l'?'שיעור, ':'תשלום, '):esc(fd(e.d))+', '}${e.k==='l'?hrs(e.h):esc(e.m||'')}${e.n?', '+esc(e.n):''}</small></span><span class="end ${e.k==='p'?'green':''}"><bdi>${e.k==='p'?'\u200e-':''}${nis(e.a)}</bdi></span></button></li>`;
 function render(){
-  const rs=people.map(p=>({p,c:calc(p)})),ow=rs.filter(r=>r.c.bal>0).sort((a,b)=>b.c.bal-a.c.bal),none=!people.length;
+  const rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)})),ow=rs.filter(r=>r.c.bal>0).sort((a,b)=>b.c.bal-a.c.bal),none=!people.length;
   $('welcome').hidden=!none;for(const i of['hero','month','oweH','owe','nextH','next','tools'])$(i).hidden=none;
   const now=today().slice(0,7),got=people.flatMap(items).filter(e=>e.k==='p'&&String(e.d).startsWith(now)),debt=ow.reduce((s,r)=>s+r.c.bal,0);
   $('total').textContent=nis(got.reduce((s,e)=>s+(+e.a||0),0));$('who').textContent=(got.length===1?'תשלום אחד':got.length?got.length+' תשלומים':'עוד אין תשלומים')+' ב'+day(now+'-01').toLocaleDateString('he-IL',{month:'long'});
   $('fOwe').textContent=debt>0?'עוד לא שולם '+nis(debt):'אין חובות פתוחים';$('fWho').textContent=!ow.length?'':ow.length===1?'תלמיד אחד':ow.length+' תלמידים';
   $('owe').innerHTML=ow.slice(0,4).map(r=>row(r.p,r.c,`<button class="pay" data-pay="${esc(r.p.id)}" aria-label="רישום תשלום של ${esc(r.p.name)}">שולם</button>`)).join('')||'<li class="no">אין חובות פתוחים</li>';
-  month();list(rs);feed();agenda();backupInfo();if(openId)detail();
+  month();list(rs);feed();agenda();const gs=people.filter(p=>p.gone).sort(byName);$('gone').hidden=$('goneH').hidden=!gs.length;$('gone').innerHTML=gs.map(p=>row(p,calc(p))).join('');backupInfo();if(openId)detail();
 }
 // weeks run Sunday to Saturday and are named by their Sunday; wk is null while following the current week
 const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)},sun=s=>plus(s,-day(s).getDay()),dm=s=>+s.slice(8)+'.'+ +s.slice(5,7);
@@ -365,9 +376,9 @@ function month(){
 const toWeek=k=>{const c=sun(today());if(k<=c){wk=k===c?null:k;month()}};
 $('bars').onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(k)toWeek(k)};
 $('mPrev').onclick=()=>toWeek(plus(wk||sun(today()),-7));$('mNext').onclick=()=>toWeek(plus(wk||sun(today()),7));
-function list(rs=people.map(p=>({p,c:calc(p)}))){
+function list(rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)}))){
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
-  $('list').innerHTML=rs.filter(r=>String(r.p.name).toLowerCase().includes(q)).sort((a,b)=>(!!a.p.off-!!b.p.off)||(s==='b'?b.c.bal-a.c.bal:s==='d'?b.c.last.localeCompare(a.c.last):0)||byName(a.p,b.p)).map(r=>row(r.p,r.c)).join('')||`<li class="no">${people.length?'לא נמצא תלמיד בשם הזה':'עוד אין תלמידים. לוחצים על הפלוס למעלה כדי להוסיף.'}</li>`;
+  $('list').innerHTML=rs.filter(r=>String(r.p.name).toLowerCase().includes(q)).sort((a,b)=>(!!a.p.off-!!b.p.off)||(s==='b'?b.c.bal-a.c.bal:s==='d'?b.c.last.localeCompare(a.c.last):0)||byName(a.p,b.p)).map(r=>row(r.p,r.c)).join('')||`<li class="no">${people.some(p=>!p.gone)?'לא נמצא תלמיד בשם הזה':'עוד אין תלמידים. לוחצים על הפלוס למעלה כדי להוסיף.'}</li>`;
 }
 $('q').oninput=$('sort').onchange=()=>list();
 function feed(){
@@ -378,13 +389,13 @@ function feed(){
 }
 $('more').onclick=()=>{shown+=60;feed()};
 $('aSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;shown=60;for(const c of $('aSeg').children)c.setAttribute('aria-pressed',c===b);feed()};
-for(const i of['owe','list','feed','hist'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pay){start('p',d.pay);$('eA').value=calc(get(d.pay)).bal;preview()}else if(d.e)editEntry(d.s,d.e);else{openId=d.id;detail();open('detail')}};
+for(const i of['owe','list','feed','hist','gone'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.pay){start('p',d.pay);$('eA').value=calc(get(d.pay)).bal;preview()}else if(d.e)editEntry(d.s,d.e);else{openId=d.id;detail();open('detail')}};
 
 // student page
 function detail(){
   const p=get(openId);if(!p)return $('detail').close();const c=calc(p);
   $('dName').textContent=p.name;$('dAv').textContent=ini(p.name);$('dLab').textContent=word(c.bal);$('dBal').textContent=nis(Math.abs(c.bal));
-  $('dSum').textContent=`${hrs(c.h)} בשווי ${nis(c.l)}, שולם ${nis(c.pd)}`+(+p.opening?`, חוב קודם ${nis(p.opening)}`:'');$('dNote').textContent=p.note||'';$('dMsg').disabled=c.bal<=0;
+  $('dSum').textContent=`${hrs(c.h)} בשווי ${nis(c.l)}, שולם ${nis(c.pd)}`+(+p.opening?`, חוב קודם ${nis(p.opening)}`:'');$('dNote').textContent=p.note||'';$('dMsg').disabled=c.bal<=0;$('dGone').hidden=!p.gone;$('dEdit').hidden=document.querySelector('#detail .acts').hidden=!!p.gone;$('dKill').textContent='מחיקה לצמיתות';
   $('hist').innerHTML=items(p).sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.t-a.t).map(e=>erow(e)).join('')||'<li class="no">עוד אין שיעורים או תשלומים</li>';
 }
 $('detail').addEventListener('close',()=>openId=null);$('dClose').onclick=()=>$('detail').close();
@@ -395,7 +406,7 @@ $('dMsg').onclick=async()=>{const p=get(openId),m=`היי, תזכורת קטנה
 
 // lesson and payment sheet
 function pick(){
-  const ps=edit?[get(edit.sid)]:people.filter(p=>!p.off||p.id===sel).sort(byName);
+  const ps=edit?[get(edit.sid)]:people.filter(p=>live(p)||p.id===sel).sort(byName);
   $('pick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===sel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');
   if(ps.length*78<$('ent').clientWidth)$('pick').style.justifyContent='center';else $('pick').style.justifyContent='';
 }
@@ -404,7 +415,7 @@ $('pick').onclick=e=>{const b=e.target.closest('button');if(!b||edit)return;sel=
 function setMode(m){mode=m;$('tL').setAttribute('aria-pressed',m==='l');$('tP').setAttribute('aria-pressed',m==='p');$('boxL').hidden=$('rRow').hidden=m!=='l';$('boxP').hidden=$('mRow').hidden=m!=='p';$('spotRow').hidden=!!edit||m!=='l';$('seg').hidden=!!edit;$('eDel').hidden=!edit;$('eTitle').textContent=edit?(m==='l'?'עריכת שיעור':'עריכת תשלום'):'רישום חדש';preview()}
 $('tL').onclick=()=>setMode('l');$('tP').onclick=()=>setMode('p');
 const showEnt=()=>{open('ent');pick();seen()};
-function start(m,id){edit=null;fromPlan=null;dateTouched=false;sel=id||(get(sel)&&!get(sel).off?sel:people.filter(p=>!p.off).sort(byName)[0].id);$('eH').value=1;$('eR').value=get(sel).rate;$('eA').value='';$('eN').value='';$('eM').value='מזומן';$('eSpot').checked=false;$('eD').value=today();setMode(m);showEnt()}
+function start(m,id){edit=null;fromPlan=null;dateTouched=false;sel=id||(live(get(sel))?sel:people.filter(live).sort(byName)[0].id);$('eH').value=1;$('eR').value=get(sel).rate;$('eA').value='';$('eN').value='';$('eM').value='מזומן';$('eSpot').checked=false;$('eD').value=today();setMode(m);showEnt()}
 function editEntry(sid,id){const e=get(sid)?.entries?.[id];if(!e)return;edit={sid,id};sel=sid;dateTouched=true;$('eD').value=e.d;$('eN').value=e.n||'';if(e.k==='l'){$('eH').value=e.h;$('eR').value=e.r}else{$('eA').value=e.a;$('eM').value=e.m||'אחר'}setMode(e.k);showEnt()}
 const step=n=>{$('eH').value=Math.max(.25,r2((val('eH')||0)+n));preview()};$('hUp').onclick=()=>step(.25);$('hDn').onclick=()=>step(-.25);
 $('chips').onclick=e=>{const h=e.target.dataset.h;if(h){$('eH').value=h;preview()}};
@@ -429,7 +440,7 @@ const at=(d,t)=>{const[h,m]=String(t).split(':').map(Number),r=day(d);r.setHours
 const hm=x=>p2(x.getHours())+':'+p2(x.getMinutes()),endOf=(p,d)=>new Date(+at(d,p.t)+p.h*36e5);
 // Every date a plan falls on between two days, without the ones recorded or cancelled.
 function dates(id,p,from,to){const r=[];let d=p.d;if(p.w&&d<from)d=plus(d,Math.ceil(Math.round((day(from)-day(d))/864e5)/7)*7);for(;d<=to;d=plus(d,7)){if(d>=from&&!p.x?.[d])r.push({id,p,d,on:at(d,p.t),end:endOf(p,d)});if(!p.w)break}return r}
-function occ(){const now=new Date(),t=today(),all=Object.entries(plan).filter(([,p])=>p&&get(p.s)).flatMap(([id,p])=>dates(id,p,plus(t,-30),p.w?plus(t,21):'9999-12-31')).sort((a,b)=>a.on-b.on);return{late:all.filter(o=>o.end<=now),next:all.filter(o=>o.end>now)}}
+function occ(){const now=new Date(),t=today(),all=Object.entries(plan).filter(([,p])=>p&&get(p.s)&&!get(p.s).gone).flatMap(([id,p])=>dates(id,p,plus(t,-30),p.w?plus(t,21):'9999-12-31')).sort((a,b)=>a.on-b.on);return{late:all.filter(o=>o.end<=now),next:all.filter(o=>o.end>now)}}
 const dayN=s=>s===plus(today(),1)?'מחר':dayName(s);
 const prow=(o,date,late)=>`<li><button class="go t" data-p="${esc(o.id)}" data-d="${esc(o.d)}"><span class="tm">${hm(o.on)}</span><span><b>${esc(get(o.p.s).name)}</b><small>${date?esc(dayN(o.d))+', ':''}עד ${hm(o.end)}${o.p.w?', כל שבוע':''}${o.p.n?', '+esc(o.p.n):''}</small></span></button>${late?`<button class="pay" data-r="${esc(o.id)}" data-d="${esc(o.d)}" aria-label="רישום השיעור עם ${esc(get(o.p.s).name)}">רישום</button>`:''}</li>`;
 function agenda(){
@@ -437,18 +448,18 @@ function agenda(){
   $('next').innerHTML=[...late.slice(-2).map(o=>prow(o,true,true)),...next.slice(0,3).map(o=>prow(o,true))].join('')||'<li><button class="go" data-new-p><span class="ic">'+icon('cal')+'</span><span><b>קביעת שיעור</b><small>מתי ועם מי השיעור הבא?</small></span></button></li>';
   $('agenda').innerHTML=(late.length?`<h3 class="day">כבר היו, מחכים לרישום</h3><ul class="rows card">${late.map(o=>prow(o,true,true)).join('')}</ul>`:'')+[...g].map(([d,os])=>`<h3 class="day">${esc(dayN(d))}</h3><ul class="rows card">${os.map(o=>prow(o)).join('')}</ul>`).join('')||`<div class="card blank"><svg class="fl" viewBox="-120 -120 240 240" aria-hidden="true"><use href="#lily" x="-120" y="-120" width="240" height="240"/></svg><h2>עוד לא נקבעו שיעורים</h2><p class="soft">כותבים מתי השיעור ועם מי, והוא יופיע כאן.</p><button class="pill" data-new-p>קביעת שיעור</button></div>`;
 }
-const newPlan=()=>people.some(p=>!p.off)?openPlan():openStu();
+const newPlan=()=>people.some(live)?openPlan():openStu();
 $('calNew').onclick=newPlan;
 for(const i of['next','agenda'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('newP'in d)newPlan();else if(d.p)openPlan(d.p,d.d);else if(d.r)askAbout({id:d.r,p:plan[d.r],d:d.d})};
 $('pH').innerHTML=[.5,.75,1,1.25,1.5,1.75,2,2.5,3].map(h=>`<option value="${h}">${h<1?h*60+' דקות':h===1?'שעה':h===1.5?'שעה וחצי':h===2?'שעתיים':h===1.25?'שעה ורבע':h===1.75?'שעה ושלושת רבעי':num(h)+' שעות'}</option>`).join('');
 const calPref=()=>{try{return JSON.parse(localStorage.getItem(KEY+'.cal'))||{}}catch{return{}}};
-function planPick(){const ps=people.filter(p=>!p.off||p.id===pSel).sort(byName);$('pPick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===pSel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');$('pPick').style.justifyContent=ps.length*78<$('pl').clientWidth?'center':''}
+function planPick(){const ps=people.filter(p=>live(p)||p.id===pSel).sort(byName);$('pPick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===pSel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');$('pPick').style.justifyContent=ps.length*78<$('pl').clientWidth?'center':''}
 $('pPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;pSel=b.dataset.id;for(const c of $('pPick').children)c.setAttribute('aria-pressed',c===b)};
-function openPlan(id,d,sid){const p=id&&plan[id],c=calPref();pEdit=p?{id,d}:null;pSel=p?p.s:sid||people.filter(x=>!x.off).sort(byName)[0].id;
+function openPlan(id,d,sid){const p=id&&plan[id],c=calPref();pEdit=p?{id,d}:null;pSel=p?p.s:sid||people.filter(live).sort(byName)[0].id;
   const n=new Date();n.setHours(n.getHours()+1,0);$('pTitle').textContent=p?'עריכת שיעור ביומן':'קביעת שיעור';$('pD').value=p?d:iso(n);$('pT').value=p?p.t:hm(n);$('pH').value=p?p.h:1;$('pW').checked=!!p?.w;$('pN').value=p?.n||'';$('pA').checked=!p&&!!c.on;$('pK').value=c.k||'apple';
   $('pSkip').hidden=!p?.w;$('pDel').hidden=!p;if(p){$('pSkip').textContent='ביטול רק ב-'+fd(d);$('pDel').textContent=p.w?'מחיקת השיעור הקבוע':'מחיקה'}planInfo();open('pl');planPick();$('pPick').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 function planInfo(){$('pKRow').hidden=!$('pA').checked;$('pHint').textContent=$('pA').checked?(ios&&alone&&$('pK').value==='apple'?'אחרי השמירה ייפתח Safari. לוחצים שם על הוספה ליומן ומאשרים.':'אחרי השמירה ייפתח היומן, ושם מאשרים את ההוספה.')+($('pW').checked?' השיעור יחזור שם כל שבוע.':''):pEdit?'שינוי או מחיקה כאן לא משנים אירוע שכבר נוסף ליומן בטלפון.':'';
-  const d=$('pD').value,t=$('pT').value;let w='';if(d&&t){const a=at(d,t),b=new Date(+a+$('pH').value*36e5);for(const[id,p]of Object.entries(plan)){if(id===pEdit?.id||!get(p.s))continue;const o=dates(id,p,d,d)[0];if(o&&o.on<b&&o.end>a){w=`בשעה הזאת כבר קבוע שיעור עם ${get(p.s).name}`;break}}}$('pWarn').textContent=w}
+  const d=$('pD').value,t=$('pT').value;let w='';if(d&&t){const a=at(d,t),b=new Date(+a+$('pH').value*36e5);for(const[id,p]of Object.entries(plan)){if(id===pEdit?.id||!get(p.s)||get(p.s).gone)continue;const o=dates(id,p,d,d)[0];if(o&&o.on<b&&o.end>a){w=`בשעה הזאת כבר קבוע שיעור עם ${get(p.s).name}`;break}}}$('pWarn').textContent=w}
 $('pForm').addEventListener('input',planInfo);
 $('pForm').onsubmit=ev=>{ev.preventDefault();if(!$('pl').open)return;const d=$('pD').value,t=$('pT').value;if(!d||!t)return toast('צריך לבחור תאריך ושעה');
   const id=pEdit?.id||uid(),old=pEdit&&plan[id],same=old&&d===pEdit.d,o={s:pSel,d:same?old.d:d,t,h:+$('pH').value,w:$('pW').checked,n:$('pN').value.trim(),x:old?.x||{}},add=$('pA').checked,k=$('pK').value;
@@ -493,10 +504,15 @@ const tick=()=>{if(document.hidden)return;const k=occ().late.map(akey).join();if
 function openStu(id){stuId=id||null;armed=false;const p=id&&get(id);$('sTitle').textContent=p?'עריכת פרטים':'תלמיד חדש';$('sN').value=p?.name||'';$('sR').value=p?.rate??'';$('sO').value=p?.opening||'';$('sT').value=p?.note||'';$('sOff').checked=!!p?.off;$('sOffRow').hidden=$('sDel').hidden=!p;$('sDel').textContent='מחיקת התלמיד';$('sErr').textContent='';open('stu');if(!p)$('sN').focus()}
 $('sForm').onsubmit=ev=>{ev.preventDefault();if(!$('stu').open)return;const name=$('sN').value.trim(),rt=val('sR'),op=$('sO').value.trim()===''?0:val('sO'),err=(m,i)=>{$('sErr').textContent=m;$(i).focus()};
   if(!name)return err('צריך למלא שם','sN');if(!(rt>=0))return err('צריך למלא מחיר לשעה','sR');if(Number.isNaN(op))return err('החוב הקודם צריך להיות מספר','sO');
-  if(people.some(p=>p.id!==stuId&&p.name===name))return err('כבר יש תלמיד בשם הזה. אפשר להוסיף שם משפחה.','sN');
+  if(people.some(p=>p.id!==stuId&&!p.gone&&p.name===name))return err('כבר יש תלמיד בשם הזה. אפשר להוסיף שם משפחה.','sN');
   const o={name,rate:r2(rt),opening:r2(op),note:$('sT').value.trim(),off:$('sOff').checked},id=stuId||uid(),isNew=!stuId;
   if(attempt(()=>change(d=>{d[id]={entries:{},created:Date.now(),...d[id],...o}}))){if(isNew)sel=id;$('stu').close();toast(isNew?name+' נוסף לרשימה':'הפרטים נשמרו')}};
-$('sDel').onclick=()=>{if(!armed){armed=true;$('sDel').textContent='למחוק עם כל ההיסטוריה?';return}const id=stuId,{id:_,...data}=get(id);if(attempt(()=>change(o=>{delete o[id]}))){$('stu').close();toast(data.name+' נמחק',()=>change(o=>{o[id]=data}))}};
+const kill=(id,after)=>{const{id:_,...data}=get(id);if(attempt(()=>change(o=>{delete o[id]}))){after();toast(data.name+' נמחק לצמיתות',()=>change(o=>{o[id]=data}))}};
+$('sDel').onclick=()=>{const p=get(stuId),b=calc(p).bal;armed=false;$('xTitle').textContent='למחוק את '+p.name+'?';$('xSub').textContent=b>0?`נשאר חוב פתוח של ${nis(b)}. אחרי המחיקה הוא לא ייספר יותר בסיכום.`:'';$('xAll').textContent='מחיקה עם כל ההיסטוריה';open('del')};
+$('xKeep').onclick=()=>{const id=stuId,n=get(id).name;if(attempt(()=>change(o=>{o[id].gone=true}))){for(const d of['del','stu','detail'])$(d).close();toast(n+' נמחק וההיסטוריה נשמרה',()=>change(o=>{delete o[id].gone}))}};
+$('xAll').onclick=()=>{if(!armed){armed=true;$('xAll').textContent='בטוח? לחיצה נוספת מוחקת הכול';return}kill(stuId,()=>{for(const d of['del','stu','detail'])$(d).close()})};
+$('dKill').onclick=()=>{if($('dKill').textContent==='מחיקה לצמיתות'){$('dKill').textContent='בטוח? לחיצה נוספת מוחקת גם את ההיסטוריה';return}kill(openId,()=>$('detail').close())};
+$('dBack').onclick=()=>{const id=openId,n=get(id).name;if(attempt(()=>change(o=>{delete o[id].gone})))toast(n+' חזר לרשימה',()=>change(o=>{o[id].gone=true}))};
 
 // backup
 function backupInfo(){const d=localStorage.getItem(KEY+'.backup');$('bkWhen').textContent=d?dayName(d):'עוד לא נשמר'}
