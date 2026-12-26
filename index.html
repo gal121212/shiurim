@@ -50,8 +50,8 @@ h2{font-size:20px;font-weight:700;letter-spacing:-.01em}
 #month{padding:4px 18px 18px}
 #month .top{display:flex;align-items:center;justify-content:space-between;margin-inline:-10px}#month .top button{width:44px;display:grid;place-items:center;color:var(--link)}#month strong{font-weight:600}
 dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 16px}dt{font-size:13px;color:var(--soft)}dd{margin:0;font-size:22px;font-weight:600;letter-spacing:-.02em}
-#bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
-#bars button{display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--soft)}
+#bars{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}#bars::-webkit-scrollbar{display:none}
+#bars button{flex:0 0 calc((100% - 50px)/6);scroll-snap-align:start;display:grid;gap:6px;justify-items:center;font-size:13px;color:var(--soft)}
 #bars i{height:76px;width:100%;display:flex;align-items:end;border-bottom:1px solid var(--line)}
 #bars i::after{content:"";width:100%;height:max(var(--h),3px);border-radius:7px 7px 0 0;background:color-mix(in srgb,var(--blue) 26%,var(--card));transition:height .4s}
 #bars [aria-pressed=true]{color:var(--ink);font-weight:600}#bars [aria-pressed=true] i::after{background:var(--blue)}
@@ -65,8 +65,8 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4p
 .rows .end{text-align:end}.rows .end bdi{font-weight:600}
 .rows .no{padding:20px 16px;color:var(--soft)}
 .rows .pay{flex:none;margin-inline-end:14px;min-height:36px;padding:0 14px;border-radius:18px;background:var(--bg);color:var(--link);font-weight:600;font-size:15px;position:relative}.pay::after{content:"";position:absolute;inset:-4px 0}
-.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:17px;background:var(--fill);color:var(--ink)}
-.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--icb);color:var(--link)}.ic.p{background:light-dark(#e4f5e8,#12351c);color:var(--green)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:17px;background:var(--cb,var(--fill));color:var(--cc,var(--ink))}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--cb,var(--icb));color:var(--cc,var(--link))}.ic.p{background:light-dark(#e4f5e8,#12351c);color:var(--green)}
 .day{font-size:14px;font-weight:600;color:var(--soft);padding:6px 6px 0;margin-bottom:-6px}
 .find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
 #q{background:var(--fill);border-radius:12px;padding:0 14px;width:100%;appearance:none;-webkit-appearance:none}#q::placeholder,input::placeholder{color:var(--soft);opacity:1}
@@ -75,7 +75,10 @@ dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4p
 .seg button{border-radius:9px;min-height:38px;font-size:15px}.seg [aria-pressed=true]{background:var(--thumb);font-weight:600;box-shadow:0 1px 4px #0002}
 .blank{padding:40px 24px;display:grid;gap:10px;justify-items:center;text-align:center}.blank .ic{width:60px;height:60px;border-radius:18px;margin-bottom:6px}.blank .pill{width:auto;padding-inline:28px;margin-top:8px}
 
-.tm{width:52px;text-align:center;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;color:var(--link)}.rows .go.t{grid-template-columns:52px minmax(0,1fr)}.rows .go.t+.pay{margin-inline-start:0}
+/* a student's own color, picked in the student sheet */
+.k-rose{--cb:light-dark(#ffd3e2,#5a2440);--cc:light-dark(#9c1f55,#ffb3d0)}.k-coral{--cb:light-dark(#ffd9cc,#5c2c1c);--cc:light-dark(#9a3412,#ffbda3)}.k-sun{--cb:light-dark(#ffebb0,#4f3c0c);--cc:light-dark(#7a5200,#ffdf80)}.k-mint{--cb:light-dark(#cdf0d8,#1b4429);--cc:light-dark(#176638,#9fe5b6)}.k-teal{--cb:light-dark(#c8eef0,#15434a);--cc:light-dark(#0f5f68,#93dfe8)}.k-sky{--cb:light-dark(#d3e6ff,#1e3a60);--cc:light-dark(#17539c,#a9cfff)}.k-lilac{--cb:light-dark(#e6dafb,#3d2a63);--cc:light-dark(#5f35a6,#d2b9ff)}.k-sand{--cb:light-dark(#ecdfd2,#453427);--cc:light-dark(#6b4a2c,#e3c8ad)}
+.tm{width:56px;text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;color:var(--cc,var(--link));background:var(--cb,transparent);border-radius:10px;padding:6px 0;margin-inline-start:-4px}
+#sCol{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;padding:12px 12px 14px;justify-items:center}#sCol button{width:100%;max-width:44px;display:grid;place-items:center}#sCol i{width:28px;height:28px;border-radius:50%;background:var(--cb,var(--fill));box-shadow:0 0 0 2px var(--card),0 0 0 4px transparent;display:grid;place-items:center}#sCol i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--cc,var(--soft))}#sCol [aria-checked=true] i{box-shadow:0 0 0 2px var(--card),0 0 0 4.5px var(--cc,var(--ink))}.rows .go.t{grid-template-columns:56px minmax(0,1fr)}.rows .go.t+.pay{margin-inline-start:0}
 .back{color:var(--link);display:flex;align-items:center;gap:2px;margin-inline-start:-6px;font-size:17px}
 
 /* settings */
@@ -107,9 +110,9 @@ dialog::backdrop{background:#0000;transition:background .38s,overlay .38s allow-
 .head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:light-dark(#c5c5ca,#545458)}
 #detail .head{padding-top:calc(4px + var(--st));touch-action:auto}#detail .head::before{display:none}
 .head h3{font-size:17px;font-weight:600;text-align:center;overflow-wrap:anywhere}.head button{color:var(--link);text-align:start;padding:0 6px;display:flex;align-items:center;gap:2px}.head .ok{justify-content:end;font-weight:600;grid-column:3}
-.pick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:4px 12px}.pick::-webkit-scrollbar{display:none}
+.pick{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:7px 12px 4px}.pick::-webkit-scrollbar{display:none}
 .pick button{flex:none;width:74px;display:grid;justify-items:center;gap:5px;font-size:13px;color:var(--soft)}.pick .av{width:52px;height:52px;font-size:20px;box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px transparent}
-.pick span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick [aria-pressed=true]{color:var(--ink);font-weight:600}.pick [aria-pressed=true] .av{background:var(--blue);color:#fff}
+.pick span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pick [aria-pressed=true]{color:var(--ink);font-weight:600}.pick [aria-pressed=true] .av{background:var(--blue);color:#fff}.pick [aria-pressed=true] [class*=k-]{background:var(--cb);color:var(--cc);box-shadow:0 0 0 2.5px var(--bg),0 0 0 5.5px var(--cc)}
 .big{display:flex;align-items:center;justify-content:center;gap:18px}.big input{width:160px;text-align:center;font-size:62px;font-weight:700;letter-spacing:-.035em;line-height:1.1;appearance:textfield;-moz-appearance:textfield}.big input::-webkit-inner-spin-button{display:none}.big input:focus{outline:0;color:var(--link)}
 .big button{width:50px;height:50px;border-radius:50%;background:var(--card);color:var(--link);display:grid;place-items:center;flex:none}
 #boxL,#boxP{display:grid;gap:12px;text-align:center}#boxL p,#boxP p{margin-top:-10px;color:var(--soft);font-size:15px}
@@ -224,6 +227,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:51px;height:3
   <label><span>חוב קודם (₪)</span><input id="sO" type="number" inputmode="decimal" step="any" placeholder="0"></label>
   <label><span>הערה</span><input id="sT" maxlength="300" placeholder="לא חובה"></label>
   <label id="sOffRow"><span>לא לומד כרגע</span><input id="sOff" type="checkbox"></label></div>
+  <div class="sec" style="margin:0 0 -12px"><span class="soft" style="font-size:15px">צבע</span></div><div class="card" id="sCol" role="radiogroup" aria-label="צבע התלמיד"></div>
   <p class="hint">חוב קודם הוא סכום שנשאר מלפני שהתחלת לרשום כאן. שינוי המחיר משפיע רק על שיעורים חדשים.</p>
   <p id="sErr" class="red" role="alert" style="text-align:center"></p>
   <button type="button" id="sDel" class="pill alt red">מחיקת התלמיד</button>
@@ -318,10 +322,11 @@ const setEntries=(sid,es)=>change(o=>{if(!o[sid])throw Error('missing');const e=
 // Planned lessons, under their own key: {id:{s:student,d:first date,t:'16:30',h,w:weekly,n,x:{date:'done'|'off'}}}
 const loadPlan=()=>{const t=localStorage.getItem(KEY+'.plan');if(!t)return{};const o=JSON.parse(t);if(!o||typeof o!=='object'||Array.isArray(o))throw Error('bad plan');return o};
 const changePlan=f=>{const o=loadPlan();f(o);localStorage.setItem(KEY+'.plan',JSON.stringify(o));refresh()};
-let plan={},pEdit=null,pSel=null,fromPlan=null,people=[],wk=null,end=null,filter='',shown=60,openId=null,stuId=null,armed=false,mode='l',edit=null,sel=null,dateTouched=false,undoFn=null,tT;
+let plan={},pEdit=null,pSel=null,fromPlan=null,people=[],wk=null,filter='',shown=60,openId=null,stuId=null,armed=false,mode='l',edit=null,sel=null,dateTouched=false,undoFn=null,tT;
 const get=id=>people.find(p=>p.id===id),live=p=>p&&!p.off&&!p.gone;
 const items=p=>Object.entries(p.entries||{}).filter(([,e])=>e&&typeof e==='object').map(([id,e])=>({...e,id,sid:p.id}));
 const calc=p=>{let l=0,pd=0,h=0,last='';for(const e of items(p))if(e.k==='l'){l+=+e.a||0;h+=+e.h||0;if(e.d>last)last=e.d}else pd+=+e.a||0;return{l:r2(l),pd:r2(pd),h:r2(h),last,bal:r2((+p.opening||0)+l-pd)}};
+const cols=[['rose', 'ורוד'], ['coral', 'אלמוג'], ['sun', 'צהוב'], ['mint', 'ירוק'], ['teal', 'טורקיז'], ['sky', 'כחול'], ['lilac', 'סגול'], ['sand', 'חום']],tint=p=>cols.some(c=>c[0]===p?.col)?' k-'+p.col:'';
 const word=b=>b>0?'חוב':b<0?'יתרת זכות':'אין חוב',byName=(a,b)=>String(a.name).localeCompare(String(b.name),'he');
 function refresh(){try{plan=loadPlan();people=Object.entries(load()).map(([id,p])=>({...p,id}));render()}catch{toast('לא הצלחנו לקרוא את הנתונים. לא נמחק דבר, ואפשר לשחזר מגיבוי.')}}
 addEventListener('storage',e=>{if(e.key===KEY||e.key===KEY+'.plan')refresh()});
@@ -344,15 +349,15 @@ for(const d of all('dialog')){
 
 // screens
 const pos={};let tab='sum';
-function go(t){pos[tab]=scrollY;tab=t;for(const v of all('.view'))v.hidden=v.id!=='v-'+t;for(const b of all('#tabs [data-t]'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('nav').textContent=document.querySelector('#v-'+t+' h1').textContent;scrollTo(0,pos[t]||0);bar()}
+function go(t){pos[tab]=scrollY;tab=t;for(const v of all('.view'))v.hidden=v.id!=='v-'+t;for(const b of all('#tabs [data-t]'))b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');$('nav').textContent=document.querySelector('#v-'+t+' h1').textContent;scrollTo(0,pos[t]||0);bar();if(t==='sum')show()}
 const bar=()=>$('nav').classList.toggle('on',scrollY>46);addEventListener('scroll',bar,{passive:true});
 $('tabs').onclick=e=>{const t=e.target.closest('[data-t]')?.dataset.t;if(t){if(t===tab)scrollTo({top:0,behavior:'smooth'});else go(t)}};
 $('allP').onclick=()=>go('ppl');$('allC').onclick=()=>go('cal');$('gear').onclick=()=>go('set');$('setBack').onclick=()=>go('sum');
 $('plus').onclick=()=>people.some(live)?start('l'):openStu();
 for(const b of all('[data-new]'))b.onclick=()=>openStu();
 
-const row=(p,c,extra='')=>`<li><button class="go" data-id="${esc(p.id)}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span><b>${esc(p.name)}</b><small>${p.gone?'נמחק מהרשימה':p.off?'לא לומד כרגע':c.last?'שיעור אחרון '+fd(c.last):'עוד אין שיעורים'}</small></span><span class="end ${c.bal>0?'':'soft'}"><bdi>${nis(Math.abs(c.bal))}</bdi>${c.bal<=0?`<small>${word(c.bal)}</small>`:''}</span></button>${extra}</li>`;
-const erow=(e,name)=>`<li><button class="go" data-e="${esc(e.id)}" data-s="${esc(e.sid)}"><span class="ic ${e.k==='p'?'p':''}">${icon(e.k==='l'?'book':'pay')}</span><span><b>${name?esc(name):e.k==='l'?'שיעור':'תשלום'}</b><small>${name?(e.k==='l'?'שיעור, ':'תשלום, '):esc(fd(e.d))+', '}${e.k==='l'?hrs(e.h):esc(e.m||'')}${e.n?', '+esc(e.n):''}</small></span><span class="end ${e.k==='p'?'green':''}"><bdi>${e.k==='p'?'\u200e-':''}${nis(e.a)}</bdi></span></button></li>`;
+const row=(p,c,extra='')=>`<li><button class="go" data-id="${esc(p.id)}"><span class="av${tint(p)}" aria-hidden="true">${esc(ini(p.name))}</span><span><b>${esc(p.name)}</b><small>${p.gone?'נמחק מהרשימה':p.off?'לא לומד כרגע':c.last?'שיעור אחרון '+fd(c.last):'עוד אין שיעורים'}</small></span><span class="end ${c.bal>0?'':'soft'}"><bdi>${nis(Math.abs(c.bal))}</bdi>${c.bal<=0?`<small>${word(c.bal)}</small>`:''}</span></button>${extra}</li>`;
+const erow=(e,name)=>`<li><button class="go" data-e="${esc(e.id)}" data-s="${esc(e.sid)}"><span class="ic${e.k==='p'?' p':tint(get(e.sid))}">${icon(e.k==='l'?'book':'pay')}</span><span><b>${name?esc(name):e.k==='l'?'שיעור':'תשלום'}</b><small>${name?(e.k==='l'?'שיעור, ':'תשלום, '):esc(fd(e.d))+', '}${e.k==='l'?hrs(e.h):esc(e.m||'')}${e.n?', '+esc(e.n):''}</small></span><span class="end ${e.k==='p'?'green':''}"><bdi>${e.k==='p'?'\u200e-':''}${nis(e.a)}</bdi></span></button></li>`;
 function render(){
   const rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)})),ow=rs.filter(r=>r.c.bal>0).sort((a,b)=>b.c.bal-a.c.bal),none=!people.length;
   $('welcome').hidden=!none;for(const i of['hero','month','oweH','owe','nextH','next','tools'])$(i).hidden=none;
@@ -364,18 +369,24 @@ function render(){
 }
 // weeks run Sunday to Saturday and are named by their Sunday; wk is null while following the current week
 const plus=(s,n)=>{const d=day(s);d.setDate(d.getDate()+n);return iso(d)},sun=s=>plus(s,-day(s).getDay()),dm=s=>+s.slice(8)+'.'+ +s.slice(5,7);
+let weeks=[],placed='';
 function month(){
-  const cur=sun(today()),w=wk||cur;if(!end||w>end||(!wk&&end!==cur))end=w;if(w<plus(end,-35))end=plus(w,35);
-  const ws=[-35,-28,-21,-14,-7,0].map(n=>plus(end,n)),sum={};let h=0,l=0,p=0;
-  for(const s of people)for(const e of items(s)){const k=sun(String(e.d));if(e.k==='l')sum[k]=(sum[k]||0)+(+e.a||0);if(k===w){if(e.k==='l'){h+=+e.h||0;l+=+e.a||0}else p+=+e.a||0}}
-  const top=Math.max(1,...ws.map(k=>sum[k]||0)),f=document.activeElement?.id,range=k=>dm(k)+' עד '+dm(plus(k,6));
-  $('mName').textContent=(w===cur?'השבוע, ':w===plus(cur,-7)?'שבוע שעבר, ':'')+range(w);$('mH').textContent=num(h);$('mL').textContent=nis(l);$('mP').textContent=nis(p);$('mNext').disabled=w>=cur;
-  $('bars').innerHTML=ws.map(k=>`<button id="m-${k}" data-m="${k}" aria-pressed="${k===w}" aria-label="${range(k)}, ${nis(sum[k]||0)}"><i style="--h:${Math.round((sum[k]||0)/top*100)}%"></i>${dm(k)}</button>`).join('');
-  if(f?.startsWith('m-'))$(f)?.focus();
+  const cur=sun(today()),w=wk||cur,sum={};let h=0,l=0,p=0,first=plus(cur,-35);
+  for(const s of people)for(const e of items(s)){const k=sun(String(e.d));if(k<first)first=k;if(e.k==='l')sum[k]=(sum[k]||0)+(+e.a||0);if(k===w){if(e.k==='l'){h+=+e.h||0;l+=+e.a||0}else p+=+e.a||0}}
+  if(first<plus(cur,-1092))first=plus(cur,-1092);weeks=[];for(let k=first;k<=cur;k=plus(k,7))weeks.push(k);
+  const top=Math.max(1,...weeks.map(k=>sum[k]||0)),f=document.activeElement?.id,range=k=>dm(k)+' עד '+dm(plus(k,6));
+  $('mName').textContent=(w===cur?'השבוע, ':w===plus(cur,-7)?'שבוע שעבר, ':'')+range(w);$('mH').textContent=num(h);$('mL').textContent=nis(l);$('mP').textContent=nis(p);$('mNext').disabled=w>=cur;$('mPrev').disabled=w<=weeks[0];
+  $('bars').innerHTML=weeks.map(k=>`<button id="m-${k}" data-m="${k}" aria-pressed="${k===w}" aria-label="${range(k)}, ${nis(sum[k]||0)}"><i style="--h:${Math.round((sum[k]||0)/top*100)}%"></i>${dm(k)}</button>`).join('');
+  if(f?.startsWith('m-'))$(f)?.focus({preventScroll:true});
+  if($('bars').clientWidth&&placed!==first+cur){placed=first+cur;show()}
 }
-const toWeek=k=>{const c=sun(today());if(k<=c){wk=k===c?null:k;month()}};
+// Brings the chosen week into the visible part of the chart without moving the page.
+function show(smooth){const b=$('bars'),x=$('m-'+(wk||sun(today())));if(!x||!b.clientWidth)return;const r=b.getBoundingClientRect(),q=x.getBoundingClientRect(),d=q.left<r.left?q.left-r.left:q.right>r.right?q.right-r.right:0;if(Math.abs(d)>1)b.scrollBy({left:d,behavior:smooth?'smooth':'auto'})}
+const toWeek=k=>{if(!weeks.includes(k))return;wk=k===sun(today())?null:k;month();show(true)};
 $('bars').onclick=e=>{const k=e.target.closest('button')?.dataset.m;if(k)toWeek(k)};
 $('mPrev').onclick=()=>toWeek(plus(wk||sun(today()),-7));$('mNext').onclick=()=>toWeek(plus(wk||sun(today()),7));
+// After a swipe that hides the chosen week, choose the newest week in view.
+let bT;$('bars').addEventListener('scroll',()=>{clearTimeout(bT);bT=setTimeout(()=>{const b=$('bars'),r=b.getBoundingClientRect(),inside=x=>{const q=x.getBoundingClientRect();return q.left>r.left-q.width/2&&q.right<r.right+q.width/2};if(!r.width)return;const c=$('m-'+(wk||sun(today())));if(c&&inside(c))return;const v=[...b.children].filter(inside).pop();if(v){const k=v.dataset.m;wk=k===sun(today())?null:k;month()}},140)},{passive:true});
 function list(rs=people.filter(p=>!p.gone).map(p=>({p,c:calc(p)}))){
   const q=$('q').value.trim().toLowerCase(),s=$('sort').value;
   $('list').innerHTML=rs.filter(r=>String(r.p.name).toLowerCase().includes(q)).sort((a,b)=>(!!a.p.off-!!b.p.off)||(s==='b'?b.c.bal-a.c.bal:s==='d'?b.c.last.localeCompare(a.c.last):0)||byName(a.p,b.p)).map(r=>row(r.p,r.c)).join('')||`<li class="no">${people.some(p=>!p.gone)?'לא נמצא תלמיד בשם הזה':'עוד אין תלמידים. לוחצים על הפלוס למעלה כדי להוסיף.'}</li>`;
@@ -394,7 +405,7 @@ for(const i of['owe','list','feed','hist','gone'])$(i).onclick=e=>{const b=e.tar
 // student page
 function detail(){
   const p=get(openId);if(!p)return $('detail').close();const c=calc(p);
-  $('dName').textContent=p.name;$('dAv').textContent=ini(p.name);$('dLab').textContent=word(c.bal);$('dBal').textContent=nis(Math.abs(c.bal));
+  $('dName').textContent=p.name;$('dAv').textContent=ini(p.name);$('dAv').className='av'+tint(p);$('dLab').textContent=word(c.bal);$('dBal').textContent=nis(Math.abs(c.bal));
   $('dSum').textContent=`${hrs(c.h)} בשווי ${nis(c.l)}, שולם ${nis(c.pd)}`+(+p.opening?`, חוב קודם ${nis(p.opening)}`:'');$('dNote').textContent=p.note||'';$('dMsg').disabled=c.bal<=0;$('dGone').hidden=!p.gone;$('dEdit').hidden=document.querySelector('#detail .acts').hidden=!!p.gone;$('dKill').textContent='מחיקה לצמיתות';
   $('hist').innerHTML=items(p).sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.t-a.t).map(e=>erow(e)).join('')||'<li class="no">עוד אין שיעורים או תשלומים</li>';
 }
@@ -404,21 +415,29 @@ $('dMsg').onclick=async()=>{const p=get(openId),m=`היי, תזכורת קטנה
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{return await navigator.share({text:m})}catch(e){if(e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(m);toast('התזכורת הועתקה, אפשר להדביק בהודעה')}catch{toast(m)}};
 
+// What a student usually does, from their last five lessons and payments: the most common value, the newest winning a tie.
+function usual(id){const p=get(id),es=p?items(p).sort((a,b)=>String(b.d).localeCompare(String(a.d))||b.t-a.t):[],ls=es.filter(e=>e.k==='l').slice(0,5),ps=es.filter(e=>e.k==='p'&&e.m&&e.m!=='שולם במקום').slice(0,5);
+  const top=v=>{const n=new Map();for(const x of v)n.set(x,(n.get(x)||0)+1);return[...n].sort((a,b)=>b[1]-a[1])[0]?.[0]};
+  return{h:top(ls.map(e=>+e.h).filter(h=>h>0)),m:top(ps.map(e=>e.m)),spot:!!top(ls.map(l=>es.some(e=>e.k==='p'&&e.m==='שולם במקום'&&e.d===l.d&&+e.a===+l.a)))}}
+const own=new Set();
+function fill(){if(edit)return;const u=usual(sel);if(!own.has('h'))$('eH').value=u.h||1;if(!own.has('m'))$('eM').value=u.m||'מזומן';if(!own.has('s'))$('eSpot').checked=u.spot}
+$('eH').addEventListener('input',()=>own.add('h'));$('eM').addEventListener('change',()=>own.add('m'));$('eSpot').addEventListener('change',()=>own.add('s'));
+
 // lesson and payment sheet
 function pick(){
   const ps=edit?[get(edit.sid)]:people.filter(p=>live(p)||p.id===sel).sort(byName);
-  $('pick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===sel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');
+  $('pick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===sel}"><span class="av${tint(p)}" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');
   if(ps.length*78<$('ent').clientWidth)$('pick').style.justifyContent='center';else $('pick').style.justifyContent='';
 }
 const seen=()=>$('pick').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'});
-$('pick').onclick=e=>{const b=e.target.closest('button');if(!b||edit)return;sel=b.dataset.id;for(const c of $('pick').children)c.setAttribute('aria-pressed',c===b);$('eR').value=get(sel).rate;preview()};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(!b||edit)return;sel=b.dataset.id;for(const c of $('pick').children)c.setAttribute('aria-pressed',c===b);$('eR').value=get(sel).rate;fill();preview()};
 function setMode(m){mode=m;$('tL').setAttribute('aria-pressed',m==='l');$('tP').setAttribute('aria-pressed',m==='p');$('boxL').hidden=$('rRow').hidden=m!=='l';$('boxP').hidden=$('mRow').hidden=m!=='p';$('spotRow').hidden=!!edit||m!=='l';$('seg').hidden=!!edit;$('eDel').hidden=!edit;$('eTitle').textContent=edit?(m==='l'?'עריכת שיעור':'עריכת תשלום'):'רישום חדש';preview()}
 $('tL').onclick=()=>setMode('l');$('tP').onclick=()=>setMode('p');
 const showEnt=()=>{open('ent');pick();seen()};
-function start(m,id){edit=null;fromPlan=null;dateTouched=false;sel=id||(live(get(sel))?sel:people.filter(live).sort(byName)[0].id);$('eH').value=1;$('eR').value=get(sel).rate;$('eA').value='';$('eN').value='';$('eM').value='מזומן';$('eSpot').checked=false;$('eD').value=today();setMode(m);showEnt()}
+function start(m,id){edit=null;fromPlan=null;dateTouched=false;sel=id||(live(get(sel))?sel:people.filter(live).sort(byName)[0].id);own.clear();$('eR').value=get(sel).rate;$('eA').value='';$('eN').value='';fill();$('eD').value=today();setMode(m);showEnt()}
 function editEntry(sid,id){const e=get(sid)?.entries?.[id];if(!e)return;edit={sid,id};sel=sid;dateTouched=true;$('eD').value=e.d;$('eN').value=e.n||'';if(e.k==='l'){$('eH').value=e.h;$('eR').value=e.r}else{$('eA').value=e.a;$('eM').value=e.m||'אחר'}setMode(e.k);showEnt()}
-const step=n=>{$('eH').value=Math.max(.25,r2((val('eH')||0)+n));preview()};$('hUp').onclick=()=>step(.25);$('hDn').onclick=()=>step(-.25);
-$('chips').onclick=e=>{const h=e.target.dataset.h;if(h){$('eH').value=h;preview()}};
+const step=n=>{own.add('h');$('eH').value=Math.max(.25,r2((val('eH')||0)+n));preview()};$('hUp').onclick=()=>step(.25);$('hDn').onclick=()=>step(-.25);
+$('chips').onclick=e=>{const h=e.target.dataset.h;if(h){own.add('h');$('eH').value=h;preview()}};
 $('eD').oninput=()=>dateTouched=true;for(const i of['eH','eR','eA','eSpot'])$(i).addEventListener('input',preview);
 function base(){const p=get(sel);if(!p)return 0;let b=calc(p).bal;const o=edit&&p.entries?.[edit.id];if(o)b+=o.k==='l'?-o.a:+o.a;return r2(b)}
 function preview(){const b=base(),a=mode==='l'?r2(val('eH')*val('eR')):r2(val('eA')),n=r2(mode==='l'?b+($('eSpot').checked&&!edit?0:a):b-a);
@@ -442,7 +461,7 @@ const hm=x=>p2(x.getHours())+':'+p2(x.getMinutes()),endOf=(p,d)=>new Date(+at(d,
 function dates(id,p,from,to){const r=[];let d=p.d;if(p.w&&d<from)d=plus(d,Math.ceil(Math.round((day(from)-day(d))/864e5)/7)*7);for(;d<=to;d=plus(d,7)){if(d>=from&&!p.x?.[d])r.push({id,p,d,on:at(d,p.t),end:endOf(p,d)});if(!p.w)break}return r}
 function occ(){const now=new Date(),t=today(),all=Object.entries(plan).filter(([,p])=>p&&get(p.s)&&!get(p.s).gone).flatMap(([id,p])=>dates(id,p,plus(t,-30),p.w?plus(t,21):'9999-12-31')).sort((a,b)=>a.on-b.on);return{late:all.filter(o=>o.end<=now),next:all.filter(o=>o.end>now)}}
 const dayN=s=>s===plus(today(),1)?'מחר':dayName(s);
-const prow=(o,date,late)=>`<li><button class="go t" data-p="${esc(o.id)}" data-d="${esc(o.d)}"><span class="tm">${hm(o.on)}</span><span><b>${esc(get(o.p.s).name)}</b><small>${date?esc(dayN(o.d))+', ':''}עד ${hm(o.end)}${o.p.w?', כל שבוע':''}${o.p.n?', '+esc(o.p.n):''}</small></span></button>${late?`<button class="pay" data-r="${esc(o.id)}" data-d="${esc(o.d)}" aria-label="רישום השיעור עם ${esc(get(o.p.s).name)}">רישום</button>`:''}</li>`;
+const prow=(o,date,late)=>`<li><button class="go t" data-p="${esc(o.id)}" data-d="${esc(o.d)}"><span class="tm${tint(get(o.p.s))}">${hm(o.on)}</span><span><b>${esc(get(o.p.s).name)}</b><small>${date?esc(dayN(o.d))+', ':''}עד ${hm(o.end)}${o.p.w?', כל שבוע':''}${o.p.n?', '+esc(o.p.n):''}</small></span></button>${late?`<button class="pay" data-r="${esc(o.id)}" data-d="${esc(o.d)}" aria-label="רישום השיעור עם ${esc(get(o.p.s).name)}">רישום</button>`:''}</li>`;
 function agenda(){
   const{late,next}=occ(),g=new Map();for(const o of next)g.has(o.d)?g.get(o.d).push(o):g.set(o.d,[o]);
   $('next').innerHTML=[...late.slice(-2).map(o=>prow(o,true,true)),...next.slice(0,3).map(o=>prow(o,true))].join('')||'<li><button class="go" data-new-p><span class="ic">'+icon('cal')+'</span><span><b>קביעת שיעור</b><small>מתי ועם מי השיעור הבא?</small></span></button></li>';
@@ -453,10 +472,11 @@ $('calNew').onclick=newPlan;
 for(const i of['next','agenda'])$(i).onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if('newP'in d)newPlan();else if(d.p)openPlan(d.p,d.d);else if(d.r)askAbout({id:d.r,p:plan[d.r],d:d.d})};
 $('pH').innerHTML=[.5,.75,1,1.25,1.5,1.75,2,2.5,3].map(h=>`<option value="${h}">${h<1?h*60+' דקות':h===1?'שעה':h===1.5?'שעה וחצי':h===2?'שעתיים':h===1.25?'שעה ורבע':h===1.75?'שעה ושלושת רבעי':num(h)+' שעות'}</option>`).join('');
 const calPref=()=>{try{return JSON.parse(localStorage.getItem(KEY+'.cal'))||{}}catch{return{}}};
-function planPick(){const ps=people.filter(p=>live(p)||p.id===pSel).sort(byName);$('pPick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===pSel}"><span class="av" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');$('pPick').style.justifyContent=ps.length*78<$('pl').clientWidth?'center':''}
-$('pPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;pSel=b.dataset.id;for(const c of $('pPick').children)c.setAttribute('aria-pressed',c===b)};
+let pOwn=false;$('pH').addEventListener('change',()=>pOwn=true);const planLen=()=>{const h=usual(pSel).h;$('pH').value=[...$('pH').options].some(o=>+o.value===h)?h:1};
+function planPick(){const ps=people.filter(p=>live(p)||p.id===pSel).sort(byName);$('pPick').innerHTML=ps.map(p=>`<button type="button" data-id="${esc(p.id)}" aria-pressed="${p.id===pSel}"><span class="av${tint(p)}" aria-hidden="true">${esc(ini(p.name))}</span><span>${esc(p.name)}</span></button>`).join('');$('pPick').style.justifyContent=ps.length*78<$('pl').clientWidth?'center':''}
+$('pPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;pSel=b.dataset.id;for(const c of $('pPick').children)c.setAttribute('aria-pressed',c===b);if(!pEdit&&!pOwn){planLen();planInfo()}};
 function openPlan(id,d,sid){const p=id&&plan[id],c=calPref();pEdit=p?{id,d}:null;pSel=p?p.s:sid||people.filter(live).sort(byName)[0].id;
-  const n=new Date();n.setHours(n.getHours()+1,0);$('pTitle').textContent=p?'עריכת שיעור ביומן':'קביעת שיעור';$('pD').value=p?d:iso(n);$('pT').value=p?p.t:hm(n);$('pH').value=p?p.h:1;$('pW').checked=!!p?.w;$('pN').value=p?.n||'';$('pA').checked=!p&&!!c.on;$('pK').value=c.k||'apple';
+  const n=new Date();n.setHours(n.getHours()+1,0);$('pTitle').textContent=p?'עריכת שיעור ביומן':'קביעת שיעור';$('pD').value=p?d:iso(n);$('pT').value=p?p.t:hm(n);pOwn=false;if(p)$('pH').value=p.h;else planLen();$('pW').checked=!!p?.w;$('pN').value=p?.n||'';$('pA').checked=!p&&!!c.on;$('pK').value=c.k||'apple';
   $('pSkip').hidden=!p?.w;$('pDel').hidden=!p;if(p){$('pSkip').textContent='ביטול רק ב-'+fd(d);$('pDel').textContent=p.w?'מחיקת השיעור הקבוע':'מחיקה'}planInfo();open('pl');planPick();$('pPick').querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'center',block:'nearest'})}
 function planInfo(){$('pKRow').hidden=!$('pA').checked;$('pHint').textContent=$('pA').checked?(ios&&alone&&$('pK').value==='apple'?'אחרי השמירה ייפתח Safari. לוחצים שם על הוספה ליומן ומאשרים.':'אחרי השמירה ייפתח היומן, ושם מאשרים את ההוספה.')+($('pW').checked?' השיעור יחזור שם כל שבוע.':''):pEdit?'שינוי או מחיקה כאן לא משנים אירוע שכבר נוסף ליומן בטלפון.':'';
   const d=$('pD').value,t=$('pT').value;let w='';if(d&&t){const a=at(d,t),b=new Date(+a+$('pH').value*36e5);for(const[id,p]of Object.entries(plan)){if(id===pEdit?.id||!get(p.s)||get(p.s).gone)continue;const o=dates(id,p,d,d)[0];if(o&&o.on<b&&o.end>a){w=`בשעה הזאת כבר קבוע שיעור עם ${get(p.s).name}`;break}}}$('pWarn').textContent=w}
@@ -495,17 +515,20 @@ function answer(paid){const o=asking,{id,p,d}=o,st=get(p.s),a=r2(p.h*st.rate),t=
   if(paid&&calc(get(p.s)).bal===0)petals();setTimeout(askNext,1200)}
 $('aPaid').onclick=()=>answer(true);$('aOwe').onclick=()=>answer(false);
 $('aNo').onclick=()=>{const o=asking;if(attempt(()=>mark(o.id,o.d,'off'))){$('ask').close();toast('סומן שהשיעור לא התקיים',()=>{later.add(akey(o));mark(o.id,o.d,null)});setTimeout(askNext,1200)}};
-$('aEdit').onclick=()=>{const{id,p,d}=asking;later.add(akey(asking));$('ask').close();start('l',p.s);fromPlan={id,d};$('eH').value=p.h;$('eN').value=p.n||'';$('eD').value=d;dateTouched=true;preview()};
+$('aEdit').onclick=()=>{const{id,p,d}=asking;later.add(akey(asking));$('ask').close();start('l',p.s);fromPlan={id,d};own.add('h');$('eH').value=p.h;$('eN').value=p.n||'';$('eD').value=d;dateTouched=true;preview()};
 $('aLater').onclick=()=>$('ask').close('later');
 $('ask').addEventListener('close',()=>{if(asking&&!plan[asking.id]?.x?.[asking.d])for(const o of occ().late)later.add(akey(o))});
 const tick=()=>{if(document.hidden)return;const k=occ().late.map(akey).join();if(k!==lateKey){lateKey=k;agenda()}askNext()};setInterval(tick,20000);
 
 // student sheet
-function openStu(id){stuId=id||null;armed=false;const p=id&&get(id);$('sTitle').textContent=p?'עריכת פרטים':'תלמיד חדש';$('sN').value=p?.name||'';$('sR').value=p?.rate??'';$('sO').value=p?.opening||'';$('sT').value=p?.note||'';$('sOff').checked=!!p?.off;$('sOffRow').hidden=$('sDel').hidden=!p;$('sDel').textContent='מחיקת התלמיד';$('sErr').textContent='';open('stu');if(!p)$('sN').focus()}
+let sCol='';const setCol=c=>{sCol=c;for(const b of $('sCol').children)b.setAttribute('aria-checked',b.dataset.k===c)};
+$('sCol').innerHTML=[['','ללא צבע'],...cols].map(([k,n])=>`<button type="button" role="radio" data-k="${k}" aria-label="${n}"><i class="${k?'k-'+k:''}"></i></button>`).join('');
+$('sCol').onclick=e=>{const b=e.target.closest('button');if(b)setCol(b.dataset.k)};
+function openStu(id){stuId=id||null;armed=false;const p=id&&get(id);$('sTitle').textContent=p?'עריכת פרטים':'תלמיד חדש';$('sN').value=p?.name||'';$('sR').value=p?.rate??'';$('sO').value=p?.opening||'';$('sT').value=p?.note||'';$('sOff').checked=!!p?.off;setCol(p?.col||'');$('sOffRow').hidden=$('sDel').hidden=!p;$('sDel').textContent='מחיקת התלמיד';$('sErr').textContent='';open('stu');if(!p)$('sN').focus()}
 $('sForm').onsubmit=ev=>{ev.preventDefault();if(!$('stu').open)return;const name=$('sN').value.trim(),rt=val('sR'),op=$('sO').value.trim()===''?0:val('sO'),err=(m,i)=>{$('sErr').textContent=m;$(i).focus()};
   if(!name)return err('צריך למלא שם','sN');if(!(rt>=0))return err('צריך למלא מחיר לשעה','sR');if(Number.isNaN(op))return err('החוב הקודם צריך להיות מספר','sO');
   if(people.some(p=>p.id!==stuId&&!p.gone&&p.name===name))return err('כבר יש תלמיד בשם הזה. אפשר להוסיף שם משפחה.','sN');
-  const o={name,rate:r2(rt),opening:r2(op),note:$('sT').value.trim(),off:$('sOff').checked},id=stuId||uid(),isNew=!stuId;
+  const o={name,rate:r2(rt),opening:r2(op),note:$('sT').value.trim(),off:$('sOff').checked,col:sCol},id=stuId||uid(),isNew=!stuId;
   if(attempt(()=>change(d=>{d[id]={entries:{},created:Date.now(),...d[id],...o}}))){if(isNew)sel=id;$('stu').close();toast(isNew?name+' נוסף לרשימה':'הפרטים נשמרו')}};
 const kill=(id,after)=>{const{id:_,...data}=get(id);if(attempt(()=>change(o=>{delete o[id]}))){after();toast(data.name+' נמחק לצמיתות',()=>change(o=>{o[id]=data}))}};
 $('sDel').onclick=()=>{const p=get(stuId),b=calc(p).bal;armed=false;$('xTitle').textContent='למחוק את '+p.name+'?';$('xSub').textContent=b>0?`נשאר חוב פתוח של ${nis(b)}. אחרי המחיקה הוא לא ייספר יותר בסיכום.`:'';$('xAll').textContent='מחיקה עם כל ההיסטוריה';open('del')};
